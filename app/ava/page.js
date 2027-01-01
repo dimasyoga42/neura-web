@@ -77,9 +77,10 @@ export default function AvaPage() {
                 {slot("outfit", apps.length ? "Pakaian (App Preview)" : "Pakaian (dari Avatar)", outfitOptions, pick.outfit || String(chosen.outfit?.id || ""), false)}
                 {slot("additional", "Additional", additionalOptions, pick.additional || "none", true)}
                 <p className="text-xs leading-relaxed text-zinc-500">
-                  Model 3D ini dibuat sendiri secara procedural (Three.js), bukan aset Toram asli.
-                  Gambar avatar/pakaian dari database Supabase dipakai sebagai tekstur pakaian dan latar referensi;
-                  warna rambut/pakaian serta bentuk additional (topi, sayap, telinga, mahkota, pita) mengikuti pilihan.
+                  Model karakter laki-laki dan perempuan ini dibuat sendiri di Blender (bukan aset Toram asli) dan dimuat sebagai GLB.
+                  Warna model disamakan dengan foto pakaian dari database: warna dominan foto dianalisis lalu diterapkan ke
+                  rambut, torso, rok/bawahan, lengan, dan aksen, tekstur torso/rok memakai foto yang sama, dan bentuk
+                  (rok panjang, pelindung bahu, jubah, topi, sayap, telinga, mahkota, pita) mengikuti kategori nama pakaian/additional.
                   Gambar layer transparan per bagian tubuh tidak tersedia di database, jadi hasil akhirnya representasi, bukan tampilan persis di dalam game.
                 </p>
               </div>
