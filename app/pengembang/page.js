@@ -24,6 +24,7 @@ const ENDPOINTS = [
   ["GET /api/public/v1/skills/search", "Pencarian skill lintas tree berdasarkan nama/alias/nama tree. Parameter: q (wajib), page, limit."],
   ["GET /api/public/v1/music/search", "Pencarian lagu untuk .play: metadata saja (judul, durasi, thumbnail, tautan). Parameter: q, limit (maks 10). Batas 10 permintaan/menit/IP."],
   ["GET /api/public/v1/music/metadata", "Metadata video YouTube. Parameter: video_id atau url."],
+  ["GET /api/public/v1/news", "Berita terbaru dari situs resmi Toram Online (ASOBIMO): judul, tanggal, kategori, dan tautan artikel resmi. Isi artikel tidak disalin. Parameter: limit (1–10, bawaan 8)."],
 ];
 
 // Contoh respons nyata (item id 1 dari data Neura), dipersingkat.

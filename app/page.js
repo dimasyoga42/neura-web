@@ -3,6 +3,10 @@ import { LOCAL_TOTAL, searchItems } from "../lib/items";
 import { EVENT_CHANNELS } from "../lib/events";
 import { supabaseConfigured } from "../lib/supabase";
 import GambarItem from "../components/GambarItem";
+import BannerAva from "../components/BannerAva";
+import TickerBerita from "../components/TickerBerita";
+import { ambilBannerAva } from "../lib/banner-ava";
+import { ambilBeritaToram } from "../lib/berita-toram";
 
 export const dynamic = "force-dynamic";
 
@@ -20,7 +24,11 @@ const features = [
 ];
 
 export default async function Home() {
-  const { items, source } = await searchItems({ stat: "Critical Rate", min: 30, perPage: 6 });
+  const [{ items, source }, banners, berita] = await Promise.all([
+    searchItems({ stat: "Critical Rate", min: 30, perPage: 6 }),
+    ambilBannerAva(),
+    ambilBeritaToram(),
+  ]);
   const stats = [
     ["Item terindeks", LOCAL_TOTAL.toLocaleString("id-ID")],
     ["Event terpantau", String(EVENT_CHANNELS.length)],
@@ -28,7 +36,56 @@ export default async function Home() {
   ];
   return (
     <div className="space-y-14 sm:space-y-20">
-      <section className="pt-2 sm:pt-6">
+      {banners.length || berita.length ? (
+        <div className="pt-2 sm:pt-6">
+          {berita.length ? <TickerBerita berita={berita.slice(0, 8)} /> : null}
+          {banners.length ? (
+            <div className={berita.length ? "mt-6" : ""}>
+              <BannerAva banners={banners} />
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
+      {berita.length ? (
+        <section aria-label="Berita resmi Toram Online">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="font-serif text-2xl font-semibold tracking-tight sm:text-3xl">Berita Resmi Toram</h2>
+            <a
+              href="https://en.toram.jp/information/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm font-semibold text-[#44443f] underline decoration-[#a97a2f]/60 underline-offset-4 hover:decoration-[#a97a2f]"
+            >
+              Semua berita →
+            </a>
+          </div>
+          <div className="mt-2 grid sm:grid-cols-2 sm:gap-x-10">
+            {berita.slice(0, 8).map((b) => (
+              <a
+                key={b.url}
+                href={b.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group border-t border-[#e6e4dc] py-4"
+              >
+                <span className="label">
+                  {b.tanggal}
+                  {b.kategori ? ` · ${b.kategori}` : ""}
+                </span>
+                <span className="mt-1 block font-serif text-base font-semibold leading-snug group-hover:text-[#a97a2f]">
+                  {b.judul}
+                </span>
+              </a>
+            ))}
+          </div>
+          <p className="mt-3 text-xs text-zinc-500">
+            Sumber: Toram Online resmi (ASOBIMO). Klik judul untuk membaca artikel aslinya.
+          </p>
+        </section>
+      ) : null}
+
+      <section className={banners.length || berita.length ? "" : "pt-2 sm:pt-6"}>
         <p className="label">Database Toram Online · Bahasa Indonesia</p>
         <h1 className="mt-3 max-w-2xl font-serif text-[clamp(2.25rem,6vw,3.75rem)] font-semibold leading-[1.05] tracking-tight">
           Semua data Toram, <span className="italic text-[#a97a2f]">satu arsip.</span>

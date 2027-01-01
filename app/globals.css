@@ -168,3 +168,23 @@ a.card:hover, button.card:hover { @apply border-[#c9c5b8]; }
   font-family: var(--font-sans);
 }
 .rich-editor .ql-snow .ql-tooltip input[type="text"] { border-color: #d8d5cb; background: #fff; color: #1c1c1a; }
+
+/* Running text berita resmi: geser -50% karena daftar digandakan,
+   jadi putarannya mulus tanpa lompat. Berhenti saat hover/fokus. */
+@keyframes ticker-geser {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-track {
+  animation-name: ticker-geser;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+  .ticker-viewport { overflow-x: auto; }
+}

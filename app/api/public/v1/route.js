@@ -34,6 +34,7 @@ export async function GET(req) {
         { method: "GET", path: "/api/public/v1/skills/search", description: "Pencarian skill lintas tree. Parameter: q (wajib), page, limit." },
         { method: "GET", path: "/api/public/v1/music/search", description: "Pencarian lagu (metadata saja) untuk .play. Parameter: q, limit (maks 10). Batas 10 permintaan/menit/IP." },
         { method: "GET", path: "/api/public/v1/music/metadata", description: "Metadata video YouTube (judul, kanal, thumbnail, tautan). Parameter: video_id atau url." },
+        { method: "GET", path: "/api/public/v1/news", description: "Berita terbaru Toram Online resmi (ASOBIMO): judul, tanggal, kategori, tautan artikel. Parameter: limit (1–10, bawaan 8)." },
       ],
       attribution: "Toram Online © ASOBIMO, Inc. Data & gambar appearance item: Coryn Club. Icon kategori & skill: Raffy Club. Dye: tanaka0.work. Event: API Neura. Neura adalah fan wiki tidak resmi.",
       documentation: "/pengembang",
