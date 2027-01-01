@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night: #0b1020;
+  --color-panel: #141b33;
+  --color-gold: #f5c451;
+  --color-mint: #5eead4;
+}
+body { background: radial-gradient(1200px 600px at 80% -10%, #24306b 0%, transparent 60%), radial-gradient(900px 500px at -10% 20%, #123a3a 0%, transparent 55%), #0b1020; color: #e7ebf7; min-height: 100vh; }
+.card { @apply rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur transition hover:border-amber-300/40 hover:bg-white/[.07]; }
+.btn { @apply inline-flex items-center gap-2 rounded-xl bg-amber-400 px-4 py-2 font-semibold text-slate-900 transition hover:bg-amber-300 disabled:opacity-50; }
+.btn-ghost { @apply inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2 font-medium transition hover:bg-white/10 disabled:opacity-50; }
+.input { @apply w-full rounded-xl border border-white/15 bg-slate-900/70 px-3 py-2 text-slate-100 placeholder:text-slate-500 focus:border-amber-300/60 focus:outline-none; }
+.badge { @apply inline-block rounded-full bg-teal-300/15 px-2.5 py-0.5 text-xs font-medium text-teal-200; }
