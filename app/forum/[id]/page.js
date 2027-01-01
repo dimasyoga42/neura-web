@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSession } from "next-auth/react";
 import Avatar from "../../../components/Avatar";
 import Markdown from "../../../components/Markdown";
+import MarkdownEditor from "../../../components/MarkdownEditor";
 import { formatTanggal } from "../../../lib/clientImage";
 
 function isMine(session, row) {
@@ -100,8 +101,9 @@ export default function ForumTopicPage({ params }) {
             <Avatar name={session.user?.name} src={session.user?.image} size={36} />
             <p className="label">Balas sebagai {session.user?.name}</p>
           </div>
-          <textarea className="input min-h-28" placeholder="Tulis balasan. Mendukung Markdown."
-            value={body} onChange={(e) => setBody(e.target.value)} required />
+          <MarkdownEditor height={144} lineNumbers={false} required ariaLabel="Balasan (Markdown)"
+            placeholder="Tulis balasan. Mendukung Markdown."
+            value={body} onChange={setBody} />
           {msg && <p className="text-sm text-red-700">{msg}</p>}
           <button className="btn" disabled={busy}>{busy ? "Mengirim…" : "Kirim Balasan"}</button>
         </form>

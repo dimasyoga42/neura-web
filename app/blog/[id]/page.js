@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react";
 import Avatar from "../../../components/Avatar";
 import Markdown from "../../../components/Markdown";
 import LikeButton from "../../../components/LikeButton";
+import MarkdownEditor from "../../../components/MarkdownEditor";
 import { formatTanggal, compressImage } from "../../../lib/clientImage";
 
 function isOwner(session, row) {
@@ -101,8 +102,9 @@ export default function BlogDetailPage({ params }) {
             </label>
           </div>
           {form.cover_url && <img src={form.cover_url} alt="Pratinjau sampul" className="max-h-56 w-full rounded-md border border-[#dddad2] object-cover" />}
-          <textarea className="input min-h-64" value={form.body}
-            onChange={(e) => setForm({ ...form, body: e.target.value })} required />
+          <MarkdownEditor height={384} required ariaLabel="Isi artikel (Markdown)"
+            placeholder="Isi artikel. Mendukung Markdown."
+            value={form.body} onChange={(body) => setForm((f) => ({ ...f, body }))} />
           {msg && <p className="text-sm text-red-700">{msg}</p>}
           <div className="flex gap-2">
             <button className="btn" disabled={busy}>{busy ? "Menyimpan…" : "Simpan"}</button>
@@ -164,8 +166,9 @@ export default function BlogDetailPage({ params }) {
             <Avatar name={session.user?.name} src={session.user?.image} size={36} />
             <p className="label">Komentar sebagai {session.user?.name}</p>
           </div>
-          <textarea className="input min-h-24" placeholder="Tulis komentar. Mendukung Markdown."
-            value={comment} onChange={(e) => setComment(e.target.value)} required />
+          <MarkdownEditor height={128} lineNumbers={false} required ariaLabel="Komentar (Markdown)"
+            placeholder="Tulis komentar. Mendukung Markdown."
+            value={comment} onChange={setComment} />
           {msg && <p className="text-sm text-red-700">{msg}</p>}
           <button className="btn" disabled={busy}>{busy ? "Mengirim…" : "Kirim Komentar"}</button>
         </form>

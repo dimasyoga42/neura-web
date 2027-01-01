@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useSession } from "next-auth/react";
 import Avatar from "../../../components/Avatar";
 import Markdown from "../../../components/Markdown";
+import MarkdownEditor from "../../../components/MarkdownEditor";
 import LikeButton from "../../../components/LikeButton";
 import ShareButton from "../../../components/ShareButton";
 import BuildStats, { BUILD_SLOT_LABELS, weaponLabel } from "../../../components/BuildStats";
@@ -111,8 +112,9 @@ export default function BuildDetailPage({ params }) {
         <form onSubmit={saveEdit} className="card space-y-3">
           <p className="label">Edit Build</p>
           <input className="input" value={form.name} maxLength={120} onChange={(e) => setForm({ ...form, name: e.target.value })} required />
-          <textarea className="input min-h-28" placeholder="Deskripsi build (Markdown)" value={form.description}
-            onChange={(e) => setForm({ ...form, description: e.target.value })} />
+          <MarkdownEditor height={192} ariaLabel="Deskripsi build (Markdown)"
+            placeholder="Deskripsi build (Markdown)" value={form.description}
+            onChange={(description) => setForm((f) => ({ ...f, description }))} />
           <p className="text-xs text-zinc-500">Untuk mengubah equipment/stat, buka build ini di Kalkulator, ubah, lalu simpan sebagai build baru atau timpa dari sana.</p>
           {msg && <p className="text-sm text-red-700">{msg}</p>}
           <div className="flex gap-2">
@@ -201,8 +203,9 @@ export default function BuildDetailPage({ params }) {
               <Avatar name={session.user?.name} src={session.user?.image} size={36} />
               <p className="label">Komentar sebagai {session.user?.name}</p>
             </div>
-            <textarea className="input min-h-24" placeholder="Tulis komentar. Mendukung Markdown."
-              value={comment} onChange={(e) => setComment(e.target.value)} required />
+            <MarkdownEditor height={128} lineNumbers={false} required ariaLabel="Komentar (Markdown)"
+              placeholder="Tulis komentar. Mendukung Markdown."
+              value={comment} onChange={setComment} />
             {msg && <p className="text-sm text-red-700">{msg}</p>}
             <button className="btn" disabled={busy}>{busy ? "Mengirim…" : "Kirim Komentar"}</button>
           </form>

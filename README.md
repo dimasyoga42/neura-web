@@ -26,7 +26,10 @@ Dibangun dengan **Next.js (App Router) + Tailwind CSS + NextAuth + Supabase**.
   bisa membuat topik/membalas, admin (atau penulis) bisa menghapus.
 - **Blog** (`/blog`) — artikel Markdown + sampul opsional untuk user login, bisa
   di-like (toggle, unik per user) dan dikomentari; edit/hapus milik sendiri,
-  admin bisa menghapus.
+  admin bisa menghapus. Editor tulis/edit artikel, topik/balasan forum,
+  deskripsi build, dan komentar memakai CodeMirror 6 (mode Markdown, syntax
+  highlight, nomor baris untuk tulisan panjang, tema terang arsip wiki;
+  dimuat malas saat editor dibuka).
 - **Profil** (`/profil`) — ganti nama + foto profil (unggah gambar terkompresi
   atau URL); avatar tampil di nav, forum, dan blog, fallback inisial nama.
 - **Admin** (`/admin`, khusus role admin) — tambah/edit/hapus item, boss, event custom,
