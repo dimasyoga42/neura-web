@@ -37,7 +37,7 @@ export default function LikeButton({ postId, initialCount = 0, initialLiked = fa
       disabled={busy}
       aria-pressed={liked}
       title={liked ? "Batalkan suka" : "Sukai artikel"}
-      className={`btn-ghost min-h-10 px-3 ${liked ? "border-[#364f6a] bg-[#364f6a]/10 font-semibold text-[#364f6a]" : ""}`}
+      className={`btn-ghost min-h-10 px-3 ${liked ? "border-[#33506e] bg-[#33506e]/10 font-semibold text-[#33506e]" : ""}`}
     >
       <span aria-hidden="true">{liked ? "♥" : "♡"}</span> {count}
     </button>

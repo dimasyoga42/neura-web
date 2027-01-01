@@ -98,8 +98,8 @@ export default function ProfilPage() {
         </button>
       </form>
       <p className="text-sm text-zinc-500">
-        Lihat tulisanmu di <Link href="/blog" className="text-[#364f6a] underline">Blog</Link> dan diskusimu di{" "}
-        <Link href="/forum" className="text-[#364f6a] underline">Forum</Link>.
+        Lihat tulisanmu di <Link href="/blog" className="text-[#33506e] underline">Blog</Link> dan diskusimu di{" "}
+        <Link href="/forum" className="text-[#33506e] underline">Forum</Link>.
       </p>
     </div>
   );

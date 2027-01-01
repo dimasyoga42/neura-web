@@ -44,7 +44,7 @@ export default function ForumPage() {
         )}
       </div>
 
-      {data?.error && <div className="card border-[#364f6a]/40 text-sm text-zinc-700">{data.error}</div>}
+      {data?.error && <div className="card border-[#33506e]/40 text-sm text-zinc-700">{data.error}</div>}
 
       {showForm && session && (
         <form onSubmit={submit} className="card space-y-3">
@@ -62,12 +62,12 @@ export default function ForumPage() {
       {!data ? (
         <p className="text-sm text-zinc-500">Memuat…</p>
       ) : data.topics?.length ? (
-        <div className="divide-y divide-[#dddad2] rounded-lg border border-[#dddad2] bg-[#fffefb]">
+        <div className="divide-y divide-[#e0dbce] rounded-lg border border-[#e0dbce] bg-[#fffdf8]">
           {data.topics.map((t) => (
-            <article key={t.id} className="flex gap-3 p-4 transition-colors hover:bg-[#f3f2ee]/70 sm:p-5">
+            <article key={t.id} className="flex gap-3 p-4 transition-colors hover:bg-[#f4f1ea]/70 sm:p-5">
               <Avatar name={t.author_name} src={t.author_avatar} size={40} />
               <div className="min-w-0 flex-1">
-                <Link href={`/forum/${t.id}`} className="font-serif text-lg font-semibold leading-snug text-[#17191c] hover:text-[#364f6a]">
+                <Link href={`/forum/${t.id}`} className="font-serif text-lg font-semibold leading-snug text-[#161a20] hover:text-[#33506e]">
                   {t.title}
                 </Link>
                 <p className="mt-1 line-clamp-2 text-sm text-zinc-600">{excerpt(t.body)}</p>

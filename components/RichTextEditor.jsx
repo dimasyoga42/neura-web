@@ -135,7 +135,7 @@ export default function RichTextEditor({
 
   return (
     <div
-      className="rich-editor relative flex flex-col overflow-hidden rounded-md border border-[#cfcbc2] bg-[#fffefb] transition-[border-color,box-shadow] focus-within:border-[#364f6a] focus-within:ring-2 focus-within:ring-[#364f6a]/20"
+      className="rich-editor relative flex flex-col overflow-hidden rounded-lg border border-[#d5cfbe] bg-[#fffdf8] transition-[border-color,box-shadow] focus-within:border-[#33506e] focus-within:ring-2 focus-within:ring-[#33506e]/20"
       style={{ height }}
     >
       <div ref={hostRef} className="min-h-0 flex-1" />

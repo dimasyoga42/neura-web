@@ -3,6 +3,9 @@
 Web Toram Online berbahasa Indonesia: pencarian item + filter stat, database boss,
 event Discord, dye bulan ini, login/register, dan halaman admin untuk update data.
 Dibangun dengan **Next.js (App Router) + Tailwind CSS + NextAuth + Supabase**.
+Tampilan arsip modern: kertas hangat, header/hero/footer tinta gelap, aksen
+kuningan + biru baja, tipografi Fraunces (judul) + Inter (UI), minim emoji,
+responsif.
 
 ## Fitur
 

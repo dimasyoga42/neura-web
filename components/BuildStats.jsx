@@ -44,7 +44,7 @@ export function weaponLabel(data) {
 
 function Row({ label, value }) {
   return (
-    <div className="flex items-baseline justify-between gap-3 border-b border-[#dddad2] py-2 last:border-0">
+    <div className="flex items-baseline justify-between gap-3 border-b border-[#e0dbce] py-2 last:border-0">
       <dt className="text-sm text-zinc-600">{label}</dt>
       <dd className="shrink-0 font-mono text-sm font-semibold">{value}</dd>
     </div>
@@ -58,7 +58,7 @@ export default function BuildStats({ data }) {
     <div>
       <div className="grid grid-cols-2 gap-3">
         {[["ATK", fmtNum(r.atk)], ["MATK", fmtNum(r.matk)], ["MaxHP", fmtNum(r.maxHp)], ["MaxMP", fmtNum(r.maxMp)]].map(([k, v]) => (
-          <div key={k} className="rounded-md border border-[#dddad2] bg-[#f3f2ee] px-3 py-2.5">
+          <div key={k} className="rounded-lg border border-[#e0dbce] bg-[#f4f1ea] px-3 py-2.5">
             <p className="label">{k}</p>
             <p className="mt-0.5 font-serif text-xl font-semibold">{v}</p>
           </div>

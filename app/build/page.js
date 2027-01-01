@@ -31,7 +31,7 @@ export default function BuildListPage() {
         <Link href="/kalkulator" className="btn">{status === "authenticated" ? "Buat Build di Kalkulator" : "Buka Kalkulator"}</Link>
       </div>
 
-      {data?.error && <div className="card border-[#364f6a]/40 text-sm text-zinc-700">{data.error}</div>}
+      {data?.error && <div className="card border-[#33506e]/40 text-sm text-zinc-700">{data.error}</div>}
 
       {!data ? (
         <p className="text-sm text-zinc-500">Memuat…</p>
@@ -43,7 +43,7 @@ export default function BuildListPage() {
             return (
               <article key={b.id} className="card space-y-3">
                 <div>
-                  <Link href={`/build/${b.id}`} className="block font-serif text-xl font-semibold leading-snug hover:text-[#364f6a]">
+                  <Link href={`/build/${b.id}`} className="block font-serif text-xl font-semibold leading-snug hover:text-[#33506e]">
                     {b.name}
                   </Link>
                   <p className="mt-1 flex flex-wrap gap-1.5">
@@ -58,7 +58,7 @@ export default function BuildListPage() {
                 {r && (
                   <div className="grid grid-cols-4 gap-2 text-center">
                     {[["ATK", fmtNum(r.atk)], ["MATK", fmtNum(r.matk)], ["CR", fmtNum(r.critRate)], ["CD", `${fmtNum(r.critDmg)}%`]].map(([k, v]) => (
-                      <div key={k} className="rounded-md border border-[#dddad2] bg-[#f3f2ee] px-1 py-2">
+                      <div key={k} className="rounded-lg border border-[#e0dbce] bg-[#f4f1ea] px-1 py-2">
                         <p className="label">{k}</p>
                         <p className="font-mono text-sm font-semibold">{v}</p>
                       </div>
@@ -72,7 +72,7 @@ export default function BuildListPage() {
                     <p className="text-xs text-zinc-500">{formatTanggal(b.created_at)}</p>
                   </div>
                 </div>
-                <div className="flex flex-wrap items-center gap-2 border-t border-[#dddad2] pt-3">
+                <div className="flex flex-wrap items-center gap-2 border-t border-[#e0dbce] pt-3">
                   <LikeButton postId={b.id} endpoint={`/api/builds/${b.id}/like`} initialCount={b.like_count || 0} initialLiked={b.liked_by_me} />
                   <Link href={`/build/${b.id}#komentar`} className="btn-ghost min-h-10 px-3">Komentar {b.comment_count || 0}</Link>
                   <ShareButton path={`/build/${b.id}`} />
@@ -84,7 +84,7 @@ export default function BuildListPage() {
       ) : (
         !data.error && (
           <div className="card text-sm text-zinc-600">
-            Belum ada build. Atur equipment di <Link href="/kalkulator" className="text-[#364f6a] underline">Kalkulator Stat</Link>,
+            Belum ada build. Atur equipment di <Link href="/kalkulator" className="text-[#33506e] underline">Kalkulator Stat</Link>,
             lalu simpan sebagai build (perlu login).
           </div>
         )

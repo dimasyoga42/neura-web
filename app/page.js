@@ -10,6 +10,10 @@ const features = [
   { href: "/boss", title: "Database Boss", desc: "Boss dari tabel bosdef Supabase: tipe, elemen, spawn, dan stat lengkap." },
   { href: "/event", title: "Event Toram", desc: "13 event dari channel Discord, embed terbaru dan terlama." },
   { href: "/dye", title: "Dye Bulan Ini", desc: "Warna dye senjata per boss bulan berjalan, lengkap dengan swatch warnanya." },
+  { href: "/kalkulator", title: "Kalkulator Stat", desc: "Hitung stat karakter dari equipment, senjata, refine, dan crysta yang dipakai." },
+  { href: "/build", title: "Build Komunitas", desc: "Simpan build karaktermu, bagikan lewat link, beri suka dan komentar." },
+  { href: "/forum", title: "Forum", desc: "Diskusi sesama pemain: buat topik, balas, dan berbagi pengalaman." },
+  { href: "/blog", title: "Blog", desc: "Tulis artikel panduan atau cerita, bisa disukai dan dikomentari pembaca." },
 ];
 
 export default async function Home() {
@@ -20,37 +24,53 @@ export default async function Home() {
     ["Sumber data item", source],
   ];
   return (
-    <div className="space-y-10 sm:space-y-12">
-      <section className="border-b border-[#dddad2] pb-8 pt-2">
-        <p className="label">Database Toram Online — Bahasa Indonesia</p>
-        <h1 className="mt-3 font-serif text-[clamp(2.75rem,9vw,4.5rem)] font-semibold leading-none tracking-tight">Neura</h1>
-        <p className="mt-3 max-w-2xl leading-relaxed text-zinc-600">
-          Arsip data Toram Online: pencarian item, database boss, event, dan dye bulan ini.
-          {supabaseConfigured() ? "" : " Data item saat ini dari salinan lokal; isi env Supabase untuk memakai tabel item_v2."}
-        </p>
-        <div className="mt-6 flex flex-col gap-2 min-[420px]:flex-row min-[420px]:flex-wrap">
-          <Link href="/item" className="btn">Cari Item</Link>
-          <Link href="/event" className="btn-ghost">Lihat Event</Link>
+    <div className="space-y-12 sm:space-y-16">
+      <section className="hero relative overflow-hidden rounded-2xl px-5 py-10 text-[#f4f1ea] sm:px-10 sm:py-14">
+        <span aria-hidden="true" className="pointer-events-none absolute -right-4 -top-10 hidden select-none font-serif text-[13rem] font-semibold leading-none text-white/[0.045] md:block">N.</span>
+        <div className="relative">
+          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#d9a94f]">— Database Toram Online · Bahasa Indonesia</p>
+          <h1 className="mt-4 max-w-3xl font-serif text-[clamp(2.6rem,8vw,4.75rem)] font-semibold leading-[0.98] tracking-tight">
+            Semua data Toram, <span className="italic text-[#d9a94f]">satu arsip.</span>
+          </h1>
+          <p className="mt-4 max-w-2xl leading-relaxed text-zinc-300">
+            Pencarian item, database boss, event, dye bulan ini, kalkulator stat, sampai build komunitas.
+            {supabaseConfigured() ? "" : " Data item saat ini dari salinan lokal; isi env Supabase untuk memakai tabel item_v2."}
+          </p>
+          <form action="/item" method="get" className="mt-7 flex max-w-xl flex-col gap-2 min-[420px]:flex-row">
+            <label className="sr-only" htmlFor="cari-item">Cari nama item</label>
+            <input id="cari-item" name="q" placeholder="Cari nama item, mis. Ski Gloves…" autoComplete="off"
+              className="min-h-12 flex-1 rounded-lg border border-white/20 bg-white/[0.07] px-4 text-base text-white placeholder:text-zinc-400 focus:border-[#b4832f] focus:outline-none focus:ring-[3px] focus:ring-[#b4832f]/30 sm:text-sm" />
+            <button type="submit" className="btn-brass min-h-12 px-6">Cari Item</button>
+          </form>
+          <div className="mt-4 flex flex-wrap gap-2 text-sm">
+            <Link href="/event" className="inline-flex min-h-10 items-center rounded-full border border-white/20 px-4 text-zinc-200 transition-colors hover:border-[#b4832f]/80 hover:text-white">Lihat Event</Link>
+            <Link href="/kalkulator" className="inline-flex min-h-10 items-center rounded-full border border-white/20 px-4 text-zinc-200 transition-colors hover:border-[#b4832f]/80 hover:text-white">Kalkulator Stat</Link>
+            <Link href="/build" className="inline-flex min-h-10 items-center rounded-full border border-white/20 px-4 text-zinc-200 transition-colors hover:border-[#b4832f]/80 hover:text-white">Build Komunitas</Link>
+          </div>
+          <dl className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-white/10 bg-white/10 min-[520px]:grid-cols-3">
+            {stats.map(([k, v]) => (
+              <div key={k} className="bg-[#10161f]/90 px-5 py-4">
+                <dt className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-zinc-400">{k}</dt>
+                <dd className="mt-1 font-serif text-2xl font-semibold capitalize text-[#f4f1ea]">{v}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-        <dl className="mt-8 grid grid-cols-1 gap-3 min-[520px]:grid-cols-3">
-          {stats.map(([k, v]) => (
-            <div key={k} className="rounded-lg border border-[#dddad2] bg-[#fffefb] px-4 py-3.5">
-              <dt className="label">{k}</dt>
-              <dd className="mt-1 font-serif text-xl font-semibold">{v}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
 
       <section>
-        <h2 className="label">Indeks</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="font-serif text-3xl font-semibold tracking-tight">Indeks Neura</h2>
+          <p className="label">Delapan fitur utama</p>
+        </div>
+        <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {features.map((f, i) => (
-            <Link key={f.href} href={f.href} className="card group flex min-h-36 flex-col">
-              <span className="label">{String(i + 1).padStart(2, "0")}</span>
-              <span className="mt-3 font-serif text-lg font-semibold group-hover:text-[#364f6a]">{f.title}</span>
+            <Link key={f.href} href={f.href} className="card group relative flex min-h-40 flex-col overflow-hidden">
+              <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] bg-[#33506e] transition-colors group-hover:bg-[#b4832f]" />
+              <span className="font-mono text-xs font-semibold tracking-widest text-[#b4832f]">{String(i + 1).padStart(2, "0")}</span>
+              <span className="mt-3 font-serif text-xl font-semibold leading-snug group-hover:text-[#33506e]">{f.title}</span>
               <span className="mt-1.5 flex-1 text-sm leading-relaxed text-zinc-600">{f.desc}</span>
-              <span aria-hidden="true" className="mt-3 text-sm font-medium text-[#364f6a]">Buka <span className="inline-block transition-transform group-hover:translate-x-0.5">→</span></span>
+              <span aria-hidden="true" className="mt-4 text-sm font-semibold text-[#33506e]">Buka <span className="inline-block transition-transform group-hover:translate-x-1">→</span></span>
             </Link>
           ))}
         </div>
@@ -58,26 +78,26 @@ export default async function Home() {
 
       <section>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-serif text-2xl font-semibold tracking-tight">Item Critical Rate tertinggi</h2>
-          <Link href="/item" className="text-sm font-medium text-[#364f6a] underline underline-offset-4">Semua item</Link>
+          <h2 className="font-serif text-3xl font-semibold tracking-tight">Item Critical Rate tertinggi</h2>
+          <Link href="/item" className="text-sm font-semibold text-[#33506e] underline decoration-[#b4832f]/60 underline-offset-4 hover:decoration-[#b4832f]">Semua item →</Link>
         </div>
-        <div className="mt-4 overflow-x-auto rounded-md border border-[#dddad2] bg-[#fffefb]">
+        <div className="panel mt-5 overflow-x-auto">
           <table className="w-full min-w-[560px] text-left text-sm">
             <thead>
-              <tr className="border-b border-[#dddad2] bg-[#f3f2ee]">
-                <th className="label px-4 py-2.5 font-medium">Item</th>
-                <th className="label hidden px-4 py-2.5 font-medium md:table-cell">Kategori</th>
-                <th className="label hidden px-4 py-2.5 font-medium lg:table-cell">Efek</th>
-                <th className="label px-4 py-2.5 text-right font-medium">CR</th>
+              <tr className="bg-[#10161f] text-[#f4f1ea]">
+                <th className="px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em]">Item</th>
+                <th className="hidden px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] md:table-cell">Kategori</th>
+                <th className="hidden px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.14em] lg:table-cell">Efek</th>
+                <th className="px-5 py-3 text-right font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#d9a94f]">CR</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#dddad2]">
-              {items.map((it) => (
-                <tr key={it.id} className="align-top hover:bg-[#f3f2ee]/70">
-                  <td className="px-4 py-3 font-medium">{it.ItemName}</td>
-                  <td className="hidden px-4 py-3 text-zinc-600 md:table-cell">{it.Category}</td>
-                  <td className="hidden whitespace-pre-wrap px-4 py-3 leading-relaxed text-zinc-600 lg:table-cell">{String(it.Effects || "").split(/[;|]/).join("\n")}</td>
-                  <td className="px-4 py-3 text-right font-mono font-medium text-[#364f6a]">+{it._stat}</td>
+            <tbody className="divide-y divide-[#e0dbce]">
+              {items.map((it, i) => (
+                <tr key={it.id} className={`align-top transition-colors hover:bg-[#f4f1ea] ${i % 2 ? "bg-[#f4f1ea]/50" : ""}`}>
+                  <td className="px-5 py-3.5 font-semibold">{it.ItemName}</td>
+                  <td className="hidden px-5 py-3.5 text-zinc-600 md:table-cell">{it.Category}</td>
+                  <td className="hidden whitespace-pre-wrap px-5 py-3.5 leading-relaxed text-zinc-600 lg:table-cell">{String(it.Effects || "").split(/[;|]/).join("\n")}</td>
+                  <td className="px-5 py-3.5 text-right"><span className="badge">+{it._stat}</span></td>
                 </tr>
               ))}
             </tbody>

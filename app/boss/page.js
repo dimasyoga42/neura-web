@@ -13,7 +13,7 @@ export default function BossPage() {
       <div className="page-head"><p className="label">Indeks Boss</p><h1 className="page-title mt-1">Database Boss</h1></div>
       <input className="input sm:max-w-md" placeholder="Cari nama boss…" value={q} onChange={(e) => setQ(e.target.value)} />
       {data && !data.configured && (
-        <div className="card border-[#364f6a]/40 text-zinc-700">
+        <div className="card border-[#33506e]/40 text-zinc-700">
           Supabase belum dikonfigurasi, jadi data boss dari tabel <b>bosdef</b> belum tampil. Isi <code>NEXT_PUBLIC_SUPABASE_URL</code> dan key Supabase di <code>.env</code> (lihat .env.example), lalu restart.
         </div>
       )}
@@ -21,7 +21,7 @@ export default function BossPage() {
       <div className="grid items-start gap-4 sm:grid-cols-2 xl:grid-cols-3">
         {(data?.bosses || []).map((b) => (
           <article key={b.id} className="card cursor-pointer" onClick={() => setOpen(open === b.id ? null : b.id)}>
-            {b.image_url && <img src={b.image_url} alt={b.name} className="mb-4 aspect-[16/10] w-full rounded-md border border-[#dddad2] bg-[#f3f2ee] object-cover" loading="lazy" />}
+            {b.image_url && <img src={b.image_url} alt={b.name} className="mb-4 aspect-[16/10] w-full rounded-lg border border-[#e0dbce] bg-[#f4f1ea] object-cover" loading="lazy" />}
             <h3 className="font-serif text-lg font-semibold capitalize leading-snug">{b.name}</h3>
             <p className="mt-1 flex flex-wrap gap-1.5 text-sm">
               {b.type && <span className="badge">{b.type}</span>}
@@ -30,7 +30,7 @@ export default function BossPage() {
             {b.spawn && <p className="mt-2 text-sm text-zinc-700">Spawn: {b.spawn}</p>}
             {b.stat && <p className="label mt-3">{open === b.id ? "Tutup stat" : "Lihat stat"}</p>}
             {open === b.id && b.stat && (
-              <div className="mt-3 rounded-md border border-[#dddad2] bg-[#f3f2ee]/70 p-3.5 sm:p-4" onClick={(e) => e.stopPropagation()}>
+              <div className="mt-3 rounded-lg border border-[#e0dbce] bg-[#f4f1ea]/70 p-3.5 sm:p-4" onClick={(e) => e.stopPropagation()}>
                 <Markdown text={b.stat} />
               </div>
             )}

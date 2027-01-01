@@ -70,8 +70,8 @@ export default function BuildDetailPage({ params }) {
   if (data.error && !data.build)
     return (
       <div className="space-y-4">
-        <div className="card border-[#364f6a]/40 text-sm text-zinc-700">{data.error}</div>
-        <Link href="/build" className="text-sm text-[#364f6a] underline">Kembali ke daftar build</Link>
+        <div className="card border-[#33506e]/40 text-sm text-zinc-700">{data.error}</div>
+        <Link href="/build" className="text-sm text-[#33506e] underline">Kembali ke daftar build</Link>
       </div>
     );
 
@@ -85,7 +85,7 @@ export default function BuildDetailPage({ params }) {
 
   return (
     <div className="space-y-5">
-      <Link href="/build" className="text-sm text-[#364f6a] underline">← Semua build</Link>
+      <Link href="/build" className="text-sm text-[#33506e] underline">← Semua build</Link>
 
       <div className="page-head">
         <p className="label">Build Karakter · {weaponLabel(cfg)} · Lv {cfg.level || "-"}</p>
@@ -131,7 +131,7 @@ export default function BuildDetailPage({ params }) {
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
         <section className="card space-y-4">
           <h2 className="label">Equipment &amp; Crysta</h2>
-          <dl className="divide-y divide-[#dddad2]">
+          <dl className="divide-y divide-[#e0dbce]">
             {BUILD_SLOT_LABELS.map(([kind, label]) => {
               const s = cfg.slots?.[kind] || {};
               return (
@@ -152,7 +152,7 @@ export default function BuildDetailPage({ params }) {
               );
             })}
           </dl>
-          <div className="border-t border-[#dddad2] pt-3">
+          <div className="border-t border-[#e0dbce] pt-3">
             <p className="label">Stat Karakter</p>
             <p className="mt-1 font-mono text-sm">
               {Object.entries(cfg.stats || {}).map(([k, v]) => `${k} ${v}`).join(" · ")}
@@ -169,7 +169,7 @@ export default function BuildDetailPage({ params }) {
         <aside className="card lg:sticky lg:top-24">
           <h2 className="label">Status Terhitung</h2>
           <div className="mt-3"><BuildStats data={cfg} /></div>
-          <div className="mt-4 flex items-center gap-2 border-t border-[#dddad2] pt-4">
+          <div className="mt-4 flex items-center gap-2 border-t border-[#e0dbce] pt-4">
             <LikeButton key={`${build.like_count}-${build.liked_by_me}`} postId={build.id}
               endpoint={`/api/builds/${build.id}/like`} initialCount={build.like_count || 0} initialLiked={build.liked_by_me} />
             <span className="text-sm text-zinc-500">{comments.length} komentar</span>

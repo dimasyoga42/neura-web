@@ -50,10 +50,10 @@ function Autocomplete({ value, onChange, onPick, placeholder }) {
         onFocus={() => results.length && setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 180)} />
       {open && results.length > 0 && (
-        <ul className="absolute inset-x-0 top-full z-20 mt-1 max-h-72 overflow-auto rounded-md border border-[#cfcbc2] bg-[#fffefb] shadow-[0_10px_28px_rgba(23,25,28,0.12)]">
+        <ul className="absolute inset-x-0 top-full z-20 mt-1 max-h-72 overflow-auto rounded-lg border border-[#d5cfbe] bg-[#fffdf8] shadow-[0_10px_28px_rgba(23,25,28,0.12)]">
           {results.map((it) => (
             <li key={it.id}>
-              <button type="button" className="block w-full px-3 py-2.5 text-left hover:bg-[#f3f2ee]"
+              <button type="button" className="block w-full px-3 py-2.5 text-left hover:bg-[#f4f1ea]"
                 onMouseDown={(e) => { e.preventDefault(); onPick(it); setOpen(false); }}>
                 <span className="block text-sm font-medium leading-snug">{it.ItemName}</span>
                 <span className="mt-0.5 block truncate text-xs text-zinc-500">{it.Category} · {String(it.Effects || "").split("\n")[0]}</span>
@@ -77,9 +77,9 @@ function Field({ label, children }) {
 
 function StatRow({ label, value, note }) {
   return (
-    <div className="flex items-baseline justify-between gap-3 border-b border-[#dddad2] py-2 last:border-0">
+    <div className="flex items-baseline justify-between gap-3 border-b border-[#e0dbce] py-2 last:border-0">
       <dt className="text-sm text-zinc-600">{label}{note && <span className="block text-xs text-zinc-400">{note}</span>}</dt>
-      <dd className="shrink-0 font-mono text-sm font-semibold text-[#17191c]">{value}</dd>
+      <dd className="shrink-0 font-mono text-sm font-semibold text-[#161a20]">{value}</dd>
     </div>
   );
 }
@@ -219,7 +219,7 @@ export default function KalkulatorPage() {
                 <textarea className="input font-mono !text-[13px] leading-relaxed" rows={3}
                   placeholder={"Efek item, satu stat per baris. Contoh:\nATK % +10\nCritical Rate +20"}
                   value={s.effects} onChange={(e) => setSlot(kind, { effects: e.target.value })} />
-                <div className="grid gap-3 border-t border-[#dddad2] pt-3 lg:grid-cols-2">
+                <div className="grid gap-3 border-t border-[#e0dbce] pt-3 lg:grid-cols-2">
                   <Autocomplete value={s.crystaName} placeholder="Crysta di slot ini…"
                     onChange={(v) => setSlot(kind, { crystaName: v })}
                     onPick={(it) => setSlot(kind, { crystaName: it.ItemName, crystaEffects: it.Effects || "" })} />
@@ -271,7 +271,7 @@ export default function KalkulatorPage() {
           <h2 className="label">Status Karakter</h2>
           <div className="mt-3 grid grid-cols-2 gap-3">
             {[["ATK", fmt(r.atk)], ["MATK", fmt(r.matk)], ["MaxHP", fmt(r.maxHp)], ["MaxMP", fmt(r.maxMp)]].map(([k, v]) => (
-              <div key={k} className="rounded-md border border-[#dddad2] bg-[#f3f2ee] px-3 py-2.5">
+              <div key={k} className="rounded-lg border border-[#e0dbce] bg-[#f4f1ea] px-3 py-2.5">
                 <p className="label">{k}</p>
                 <p className="mt-0.5 font-serif text-xl font-semibold">{v}</p>
               </div>
