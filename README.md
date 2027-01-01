@@ -83,3 +83,5 @@ data/           items.json (fallback lokal 8.502 item), overrides.json
 supabase/       schema.sql (tabel web_users)
 middleware.js   proteksi /admin
 ```
+
+Deploy produksi: https://neura-web-sigma.vercel.app (push ke `main` memicu redeploy otomatis).
