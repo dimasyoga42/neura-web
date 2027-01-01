@@ -11,17 +11,57 @@
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   background: #f3f2ee;
   color: #17191c;
   font-family: var(--font-sans);
   min-height: 100vh;
+  overflow-x: hidden;
 }
+::selection { background: #364f6a; color: #fff; }
+:focus-visible { outline: 2px solid #364f6a; outline-offset: 2px; }
+img { max-width: 100%; }
 
-.page-title { @apply font-serif text-3xl font-semibold tracking-tight text-[#17191c]; }
+.shell { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+.page-head { @apply border-b border-[#dddad2] pb-5 sm:pb-6; }
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+.page-title { @apply font-serif text-[clamp(1.75rem,5vw,2.5rem)] font-semibold leading-tight tracking-tight text-[#17191c]; }
 .label { @apply font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#364f6a]; }
-.card { @apply rounded-md border border-[#dddad2] bg-[#fffefb] p-5 transition-colors hover:border-[#364f6a]/50; }
-.btn { @apply inline-flex items-center gap-2 rounded bg-[#364f6a] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#2b4057] disabled:opacity-50; }
-.btn-ghost { @apply inline-flex items-center gap-2 rounded border border-[#cfcbc2] bg-[#fffefb] px-4 py-2 text-sm font-medium text-[#17191c] transition-colors hover:border-[#364f6a]/60 hover:text-[#364f6a] disabled:opacity-50; }
-.input { @apply w-full rounded border border-[#cfcbc2] bg-white px-3 py-2 text-sm text-[#17191c] placeholder:text-zinc-400 focus:border-[#364f6a] focus:outline-none focus:ring-1 focus:ring-[#364f6a]/30 disabled:bg-[#f3f2ee] disabled:text-zinc-400; }
+.card { @apply rounded-lg border border-[#dddad2] bg-[#fffefb] p-4 shadow-[0_1px_2px_rgba(23,25,28,0.04)] transition-[border-color,box-shadow] duration-200 hover:border-[#364f6a]/50 hover:shadow-[0_6px_18px_rgba(23,25,28,0.06)] sm:p-5; }
+.btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-[#364f6a] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#2b4057] disabled:opacity-50; }
+.btn-ghost { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-[#cfcbc2] bg-[#fffefb] px-4 py-2 text-sm font-medium text-[#17191c] transition-colors hover:border-[#364f6a]/60 hover:text-[#364f6a] disabled:opacity-50; }
+.input { @apply min-h-11 w-full rounded-md border border-[#cfcbc2] bg-white px-3 py-2 text-base text-[#17191c] placeholder:text-zinc-400 focus:border-[#364f6a] focus:outline-none focus:ring-2 focus:ring-[#364f6a]/20 disabled:bg-[#f3f2ee] disabled:text-zinc-400 sm:text-sm; }
 .badge { @apply inline-block rounded-sm border border-[#dddad2] bg-[#f3f2ee] px-2 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wide text-[#364f6a]; }
+
+/* Isi Markdown (stat boss, deskripsi event): arsip wiki terang, padat. */
+.markdown { @apply text-sm leading-relaxed text-zinc-700; overflow-wrap: anywhere; }
+.markdown > * + * { margin-top: 0.625rem; }
+.markdown h3, .markdown h4, .markdown h5, .markdown h6 {
+  @apply font-serif font-semibold text-[#17191c];
+  margin-top: 1rem;
+}
+.markdown > h3:first-child, .markdown > h4:first-child,
+.markdown > h5:first-child, .markdown > h6:first-child { margin-top: 0; }
+.markdown h3 { @apply text-base; }
+.markdown h4, .markdown h5, .markdown h6 { @apply text-sm; }
+.markdown strong { @apply font-semibold text-[#17191c]; }
+.markdown a { @apply font-medium text-[#364f6a] underline decoration-[#364f6a]/40 underline-offset-2 hover:decoration-[#364f6a]; }
+.markdown ul, .markdown ol { @apply space-y-1 pl-5; }
+.markdown ul { list-style: disc; }
+.markdown ol { list-style: decimal; }
+.markdown li::marker { color: #364f6a; }
+.markdown blockquote { @apply border-l-2 border-[#364f6a]/50 pl-3 text-zinc-600; }
+.markdown code { @apply rounded-sm border border-[#dddad2] bg-[#f3f2ee] px-1 py-px font-mono text-[0.85em] text-[#17191c]; }
+.markdown pre { @apply overflow-x-auto rounded border border-[#dddad2] bg-[#f3f2ee] p-3; }
+.markdown pre code { @apply border-0 bg-transparent p-0; }
+.markdown hr { @apply border-[#dddad2]; }
+.markdown .md-image { @apply max-h-72 w-full rounded-md object-cover; }
+.markdown .md-table-wrap { @apply overflow-x-auto rounded border border-[#dddad2]; }
+.markdown table { @apply w-full border-collapse text-left; }
+.markdown th { @apply border-b border-[#dddad2] bg-[#f3f2ee] px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-wide text-[#364f6a]; }
+.markdown td { @apply border-b border-[#dddad2] px-3 py-2 align-top; }
+.markdown tbody tr:last-child td { border-bottom: 0; }

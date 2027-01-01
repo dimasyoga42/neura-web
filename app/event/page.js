@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { EVENT_CHANNELS, fetchChannel, cleanText } from "../../lib/events";
 import { readOverrides } from "../../lib/store";
+import Markdown, { MarkdownInline } from "../../components/Markdown";
 
 export const dynamic = "force-dynamic";
 
@@ -13,12 +14,12 @@ function EmbedCard({ label, msg }) {
       <p className="badge">{label} • {date}</p>
       {embeds.map((e, i) => (
         <div key={i} className="mt-3">
-          {e.title && <h3 className="font-semibold">{cleanText(e.title)}</h3>}
-          {e.description && <p className="mt-1 whitespace-pre-wrap text-sm text-zinc-700">{cleanText(e.description).slice(0, 1500)}</p>}
-          {e.image?.url && <img src={e.image.url} alt={e.title || "event"} className="mt-3 max-h-72 w-full rounded-md object-cover" loading="lazy" />}
+          {e.title && <h3 className="font-serif text-base font-semibold text-[#17191c]"><MarkdownInline text={cleanText(e.title)} /></h3>}
+          {e.description && <Markdown className="mt-2" text={cleanText(e.description).slice(0, 1500)} />}
+          {e.image?.url && <img src={e.image.url} alt={e.title || "event"} className="mt-4 aspect-video max-h-80 w-full rounded-md border border-[#dddad2] bg-[#f3f2ee] object-cover" loading="lazy" />}
         </div>
       ))}
-      {msg.content && <p className="mt-2 whitespace-pre-wrap text-sm text-zinc-700">{cleanText(msg.content)}</p>}
+      {msg.content && <Markdown className="mt-3 border-t border-[#dddad2] pt-3" text={cleanText(msg.content)} />}
     </div>
   );
 }
@@ -36,28 +37,28 @@ export default async function EventPage({ searchParams }) {
   }
   return (
     <div className="space-y-6">
-      <div className="border-b border-[#dddad2] pb-4"><p className="label">Arsip Event</p><h1 className="page-title mt-1">Event Toram</h1></div>
+      <div className="page-head"><p className="label">Arsip Event</p><h1 className="page-title mt-1">Event Toram</h1></div>
       {custom.length > 0 && (
-        <section className="grid gap-4 sm:grid-cols-2">
+        <section className="grid items-start gap-4 lg:grid-cols-2">
           {custom.map((ev) => (
             <div key={ev.id} className="card border-[#364f6a]/40">
               <p className="badge">Event tambahan {ev.date ? `• ${ev.date}` : ""}</p>
-              <h3 className="mt-2 font-semibold">{ev.name}</h3>
-              <p className="mt-1 whitespace-pre-wrap text-sm text-zinc-700">{ev.description}</p>
+              <h3 className="mt-2 font-serif text-base font-semibold text-[#17191c]"><MarkdownInline text={ev.name} /></h3>
+              <Markdown className="mt-2" text={ev.description} />
             </div>
           ))}
         </section>
       )}
-      <section className="flex flex-wrap gap-2">
+      <section className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0">
         {EVENT_CHANNELS.map((c) => (
-          <Link key={c.id} href={`/event?id=${c.id}`} className={c.id === id ? "btn" : "btn-ghost"}>{c.name}</Link>
+          <Link key={c.id} href={`/event?id=${c.id}`} className={`${c.id === id ? "btn" : "btn-ghost"} shrink-0 whitespace-nowrap`}>{c.name}</Link>
         ))}
       </section>
       {error && <div className="card text-red-700">{error}</div>}
       {channel && detail && (
         <section className="space-y-4">
-          <h2 className="text-xl font-semibold">{channel.name} <span className="text-sm font-normal text-zinc-500">({detail.total} pesan)</span></h2>
-          <div className="grid gap-4 lg:grid-cols-2">
+          <h2 className="font-serif text-2xl font-semibold tracking-tight">{channel.name} <span className="text-sm font-normal text-zinc-500">({detail.total} pesan)</span></h2>
+          <div className="grid items-start gap-4 xl:grid-cols-2">
             <EmbedCard label="Terbaru" msg={detail.newest} />
             {detail.total > 1 && <EmbedCard label="Terlama" msg={detail.oldest} />}
           </div>

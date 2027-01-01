@@ -12,7 +12,7 @@ export default function LoginPage() {
     else location.href = "/admin";
   }
   return (
-    <div className="mx-auto max-w-sm space-y-4">
+    <div className="mx-auto w-full max-w-md space-y-5 pt-2 sm:pt-8">
       <div><p className="label">Akun</p><h1 className="page-title mt-1">Login Neura</h1></div>
       <form onSubmit={submit} className="card space-y-3">
         <input className="input" placeholder="Email (atau username admin env)" value={email} onChange={(e) => setEmail(e.target.value)} required />

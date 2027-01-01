@@ -38,9 +38,9 @@ export default function AdminPage() {
 
   return (
     <div className="space-y-5">
-      <div className="border-b border-[#dddad2] pb-4"><p className="label">Pengelolaan Data</p><h1 className="page-title mt-1">Admin Neura</h1></div>
+      <div className="page-head"><p className="label">Pengelolaan Data</p><h1 className="page-title mt-1">Admin Neura</h1></div>
       <p className="text-sm text-zinc-500">Update data item/boss menulis ke Supabase bila service key terisi{ov ? ` (sekarang: ${ov.supabaseWritable ? "Supabase" : "lokal"})` : ""}; event/dye tambahan tersimpan lokal.</p>
-      <div className="flex flex-wrap gap-2">
+      <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         {[["item", "Item"], ["boss", "Boss"], ["event", "Event"], ["dye", "Dye"]].map(([k, l]) => (
           <button key={k} className={tab === k ? "btn" : "btn-ghost"} onClick={() => { setTab(k); setForm({}); setQ(""); }}>{l}</button>
         ))}
@@ -66,7 +66,7 @@ export default function AdminPage() {
             </div>
           </div>
           <input className="input max-w-md" placeholder={`Cari ${tab} untuk edit/hapus…`} value={q} onChange={(e) => setQ(e.target.value)} />
-          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {results.map((r) => (
               <div key={r.id} className="card !p-4">
                 <p className="font-medium">{r.ItemName || r.name}</p>
@@ -90,7 +90,7 @@ export default function AdminPage() {
             <button className="btn w-fit" onClick={() => act("event", "add", form)}>Simpan event</button>
           </div>
           {(ov?.overrides.events || []).map((ev) => (
-            <div key={ev.id} className="card flex items-center justify-between !p-4">
+            <div key={ev.id} className="card flex flex-wrap items-center justify-between gap-3 !p-4">
               <span>{ev.name} <span className="text-zinc-500">{ev.date}</span></span>
               <button className="btn-ghost !px-3 !py-1 text-sm text-red-700" onClick={() => act("event", "delete", { id: ev.id })}>Hapus</button>
             </div>
@@ -107,7 +107,7 @@ export default function AdminPage() {
             <button className="btn w-fit" onClick={() => act("dye", "add", form)}>Simpan dye</button>
           </div>
           {(ov?.overrides.dye || []).map((d) => (
-            <div key={d.id} className="card flex items-center justify-between !p-4">
+            <div key={d.id} className="card flex flex-wrap items-center justify-between gap-3 !p-4">
               <span>{d.boss} • {d.code}</span>
               <button className="btn-ghost !px-3 !py-1 text-sm text-red-700" onClick={() => act("dye", "delete", { id: d.id })}>Hapus</button>
             </div>
