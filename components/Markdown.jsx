@@ -1,7 +1,11 @@
-// Renderer Markdown ringan dan aman.
-// Teks sumber tidak pernah dimasukkan sebagai HTML mentah: semua node dibuat
-// sebagai elemen React, jadi tag/script dari data tampil sebagai teks biasa.
+// Renderer isi tulisan yang aman, dua format:
+// - HTML rich text dari editor Quill (blog/forum/build): disanitasi
+//   daftar putih di lib/richtext.js, baru ditampilkan.
+// - Markdown (stat boss, deskripsi event, konten lama): semua node
+//   dibuat sebagai elemen React, jadi tag/script dari data tampil
+//   sebagai teks biasa.
 import React from "react";
+import { isRichHtml, sanitizeHtml } from "../lib/richtext";
 
 const SAFE_URL = /^(https?:\/\/|mailto:)/i;
 
@@ -123,7 +127,19 @@ function splitTableRow(line) {
 const isTableDivider = (line) => /^\|?[\s:|-]+\|?$/.test(line) && line.includes("-");
 
 export default function Markdown({ text, className = "" }) {
-  const source = String(text ?? "").replace(/\r\n?/g, "\n").trim();
+  const raw = String(text ?? "");
+  if (isRichHtml(raw)) {
+    const clean = sanitizeHtml(raw);
+    if (!clean) return null;
+    return (
+      <div
+        className={`markdown ${className}`.trim()}
+        // Sudah disanitasi daftar putih; tag/atribut berbahaya dibuang.
+        dangerouslySetInnerHTML={{ __html: clean }}
+      />
+    );
+  }
+  const source = raw.replace(/\r\n?/g, "\n").trim();
   if (!source) return null;
 
   const lines = source.split("\n");

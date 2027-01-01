@@ -4,6 +4,8 @@ import { getSupabase } from "../../../../lib/supabase";
 import { forumConfigured, isMissingTable, canDelete, authorFromSession } from "../../../../lib/forum";
 import { getBuild, validBuildData, BUILD_MISSING_MSG } from "../../../../lib/builds";
 
+import { cleanRichText } from "../../../../lib/richtext";
+
 export const dynamic = "force-dynamic";
 
 export async function GET(_req, { params }) {
@@ -46,7 +48,7 @@ export async function PATCH(req, { params }) {
     patch.name = n;
   }
   if (description !== undefined) {
-    const desc = String(description).trim();
+    const desc = cleanRichText(description);
     if (desc.length > 10000) return NextResponse.json({ error: "Deskripsi maks 10.000 karakter." }, { status: 400 });
     patch.description = desc;
   }

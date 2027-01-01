@@ -3,6 +3,8 @@ import { safeSession } from "../../../lib/session";
 import { getSupabase } from "../../../lib/supabase";
 import { forumConfigured, isMissingTable, listTopics, authorFromSession, FORUM_MISSING_MSG } from "../../../lib/forum";
 
+import { cleanRichText } from "../../../lib/richtext";
+
 export const dynamic = "force-dynamic";
 
 export async function GET() {
@@ -22,7 +24,7 @@ export async function POST(req) {
   if (!forumConfigured()) return NextResponse.json({ error: "Supabase belum dikonfigurasi." }, { status: 503 });
   const { title, body } = await req.json().catch(() => ({}));
   const t = String(title || "").trim();
-  const b = String(body || "").trim();
+  const b = cleanRichText(body);
   if (t.length < 3 || t.length > 160) return NextResponse.json({ error: "Judul harus 3–160 karakter." }, { status: 400 });
   if (!b || b.length > 20000) return NextResponse.json({ error: "Isi topik wajib diisi (maks 20.000 karakter)." }, { status: 400 });
   const { data, error } = await getSupabase()

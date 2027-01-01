@@ -22,14 +22,16 @@ Dibangun dengan **Next.js (App Router) + Tailwind CSS + NextAuth + Supabase**.
 - **Build** (`/build`) — simpan konfigurasi Kalkulator Stat sebagai build bernama
   (equipment + senjata + stat + crysta), link publik bisa dibagikan/salin,
   bisa di-like dan dikomentari, dibuka lagi di kalkulator.
-- **Forum** (`/forum`) — topik + balasan Markdown; tamu hanya membaca, user login
+- **Forum** (`/forum`) — topik + balasan rich text; tamu hanya membaca, user login
   bisa membuat topik/membalas, admin (atau penulis) bisa menghapus.
-- **Blog** (`/blog`) — artikel Markdown + sampul opsional untuk user login, bisa
+- **Blog** (`/blog`) — artikel rich text + sampul opsional untuk user login, bisa
   di-like (toggle, unik per user) dan dikomentari; edit/hapus milik sendiri,
   admin bisa menghapus. Editor tulis/edit artikel, topik/balasan forum,
-  deskripsi build, dan komentar memakai CodeMirror 6 (mode Markdown, syntax
-  highlight, nomor baris untuk tulisan panjang, tema terang arsip wiki;
-  dimuat malas saat editor dibuka).
+  deskripsi build, dan komentar memakai editor rich text Quill (WYSIWYG:
+  toolbar tebal/miring/judul/daftar/kutipan/blok kode/tautan, tema terang
+  arsip wiki; dimuat malas saat editor dibuka). Isi disimpan sebagai HTML
+  yang disanitasi daftar putih; konten Markdown lama tetap tampil dan bisa
+  diedit.
 - **Profil** (`/profil`) — ganti nama + foto profil (unggah gambar terkompresi
   atau URL); avatar tampil di nav, forum, dan blog, fallback inisial nama.
 - **Admin** (`/admin`, khusus role admin) — tambah/edit/hapus item, boss, event custom,

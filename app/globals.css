@@ -65,3 +65,90 @@ img { max-width: 100%; }
 .markdown th { @apply border-b border-[#dddad2] bg-[#f3f2ee] px-3 py-2 font-mono text-[11px] font-medium uppercase tracking-wide text-[#364f6a]; }
 .markdown td { @apply border-b border-[#dddad2] px-3 py-2 align-top; }
 .markdown tbody tr:last-child td { border-bottom: 0; }
+
+/* Isi rich text Quill (blog/forum/build) di dalam .markdown. */
+.markdown h1, .markdown h2 {
+  @apply font-serif font-semibold text-[#17191c];
+  margin-top: 1rem;
+}
+.markdown > h1:first-child, .markdown > h2:first-child { margin-top: 0; }
+.markdown h1 { @apply text-lg; }
+.markdown h2 { @apply text-base; }
+.markdown u { text-underline-offset: 2px; }
+.markdown li[data-list="bullet"] { list-style-type: disc; }
+.markdown li[data-list="ordered"] { list-style-type: decimal; }
+.markdown li[data-list="checked"] { list-style-type: none; }
+.markdown li[data-list="unchecked"] { list-style-type: none; }
+.markdown .ql-ui { display: none; }
+.markdown .ql-code-block-container {
+  @apply overflow-x-auto rounded border border-[#dddad2] bg-[#f3f2ee] p-3 font-mono text-[0.85em] text-[#17191c];
+}
+.markdown .ql-indent-1 { padding-left: 1.5rem; }
+.markdown .ql-indent-2 { padding-left: 3rem; }
+.markdown .ql-indent-3 { padding-left: 4.5rem; }
+.markdown .ql-align-center { text-align: center; }
+.markdown .ql-align-right { text-align: right; }
+.markdown .ql-align-justify { text-align: justify; }
+
+/* Editor Quill: tema Snow diselaraskan palet arsip wiki terang. */
+.rich-editor .ql-toolbar.ql-snow {
+  border: 0;
+  border-bottom: 1px solid #dddad2;
+  background: #f3f2ee;
+  padding: 6px 8px;
+  font-family: var(--font-sans);
+}
+.rich-editor .ql-container.ql-snow {
+  border: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  color: #17191c;
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+}
+.rich-editor .ql-editor { padding: 10px 12px; line-height: 1.65; }
+.rich-editor .ql-editor.ql-blank::before {
+  color: #a1a1aa;
+  font-style: normal;
+  left: 12px;
+}
+.rich-editor .ql-snow .ql-stroke { stroke: #595e66; }
+.rich-editor .ql-snow .ql-fill { fill: #595e66; }
+.rich-editor .ql-snow .ql-picker { color: #595e66; }
+.rich-editor .ql-snow.ql-toolbar button:hover .ql-stroke,
+.rich-editor .ql-snow.ql-toolbar button.ql-active .ql-stroke { stroke: #364f6a; }
+.rich-editor .ql-snow.ql-toolbar button:hover .ql-fill,
+.rich-editor .ql-snow.ql-toolbar button.ql-active .ql-fill { fill: #364f6a; }
+.rich-editor .ql-snow.ql-toolbar .ql-picker-label:hover,
+.rich-editor .ql-snow.ql-toolbar .ql-picker-label.ql-active { color: #364f6a; }
+.rich-editor .ql-snow .ql-picker-options {
+  background: #fffefb;
+  border-color: #dddad2;
+  box-shadow: 0 6px 18px rgba(23, 25, 28, 0.08);
+}
+.rich-editor .ql-editor h2 { font-family: var(--font-serif); font-size: 1.1em; font-weight: 600; }
+.rich-editor .ql-editor h3 { font-family: var(--font-serif); font-size: 1em; font-weight: 600; }
+.rich-editor .ql-editor a { color: #364f6a; }
+.rich-editor .ql-editor blockquote { border-left: 2px solid rgba(54, 79, 106, 0.5); color: #595e66; }
+.rich-editor .ql-code-block-container {
+  background: #f3f2ee;
+  border: 1px solid #dddad2;
+  border-radius: 4px;
+  color: #17191c;
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 8px 10px;
+}
+.rich-editor .ql-snow .ql-tooltip {
+  background: #fffefb;
+  border-color: #dddad2;
+  box-shadow: 0 6px 18px rgba(23, 25, 28, 0.08);
+  color: #17191c;
+  font-family: var(--font-sans);
+}
+.rich-editor .ql-snow .ql-tooltip input[type="text"] {
+  border-color: #cfcbc2;
+  background: #fff;
+  color: #17191c;
+}

@@ -4,6 +4,8 @@ import { getSupabase } from "../../../lib/supabase";
 import { forumConfigured, isMissingTable, authorFromSession } from "../../../lib/forum";
 import { listBuilds, validBuildData, BUILD_MISSING_MSG } from "../../../lib/builds";
 
+import { cleanRichText } from "../../../lib/richtext";
+
 export const dynamic = "force-dynamic";
 
 export async function GET() {
@@ -24,7 +26,7 @@ export async function POST(req) {
   if (!forumConfigured()) return NextResponse.json({ error: "Supabase belum dikonfigurasi." }, { status: 503 });
   const { name, description, data } = await req.json().catch(() => ({}));
   const n = String(name || "").trim();
-  const desc = String(description || "").trim();
+  const desc = cleanRichText(description);
   const clean = validBuildData(data);
   if (n.length < 3 || n.length > 120) return NextResponse.json({ error: "Nama build harus 3–120 karakter." }, { status: 400 });
   if (desc.length > 10000) return NextResponse.json({ error: "Deskripsi maks 10.000 karakter." }, { status: 400 });

@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { WEAPONS, ARMOR_TYPES, calculate } from "../../lib/statcalc";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
-import MarkdownEditor from "../../components/MarkdownEditor";
+import RichTextEditor from "../../components/RichTextEditor";
 
 const MAIN_STATS = ["STR", "INT", "VIT", "AGI", "DEX"];
 const PERSONAL_STATS = ["CRT", "LUK", "MTL", "TEC"];
@@ -245,8 +245,8 @@ export default function KalkulatorPage() {
               <form onSubmit={saveBuild} className="space-y-3">
                 <input className="input" placeholder="Nama build, mis. THS DPS Level 290" maxLength={120}
                   value={buildForm.name} onChange={(e) => setBuildForm({ ...buildForm, name: e.target.value })} required />
-                <MarkdownEditor height={160} ariaLabel="Deskripsi build (Markdown)"
-                  placeholder="Deskripsi build (opsional, Markdown): cara main, combo, catatan equipment…"
+                <RichTextEditor height={160} ariaLabel="Deskripsi build"
+                  placeholder="Deskripsi build (opsional): cara main, combo, catatan equipment…"
                   value={buildForm.description} onChange={(description) => setBuildForm((f) => ({ ...f, description }))} />
                 {buildMsg && <p className="text-sm text-red-700">{buildMsg}</p>}
                 <div className="flex flex-wrap gap-2">

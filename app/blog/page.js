@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSession } from "next-auth/react";
 import Avatar from "../../components/Avatar";
 import LikeButton from "../../components/LikeButton";
-import MarkdownEditor from "../../components/MarkdownEditor";
+import RichTextEditor from "../../components/RichTextEditor";
 import { formatTanggal, excerpt, compressImage } from "../../lib/clientImage";
 
 export default function BlogPage() {
@@ -73,8 +73,8 @@ export default function BlogPage() {
             </label>
           </div>
           {form.cover_url && <img src={form.cover_url} alt="Pratinjau sampul" className="max-h-56 w-full rounded-md border border-[#dddad2] object-cover" />}
-          <MarkdownEditor height={320} required ariaLabel="Isi artikel (Markdown)"
-            placeholder={"Isi artikel. Mendukung Markdown: ## judul bagian, **tebal**, - daftar, > kutipan."}
+          <RichTextEditor height={320} required ariaLabel="Isi artikel"
+            placeholder="Isi artikel…"
             value={form.body} onChange={(body) => setForm((f) => ({ ...f, body }))} />
           {msg && <p className="text-sm text-red-700">{msg}</p>}
           <button className="btn" disabled={busy}>{busy ? "Menerbitkan…" : "Terbitkan Artikel"}</button>

@@ -3,6 +3,8 @@ import { safeSession } from "../../../../lib/session";
 import { getSupabase } from "../../../../lib/supabase";
 import { forumConfigured, isMissingTable, getTopic, authorFromSession, canDelete, FORUM_MISSING_MSG } from "../../../../lib/forum";
 
+import { cleanRichText } from "../../../../lib/richtext";
+
 export const dynamic = "force-dynamic";
 
 export async function GET(_req, { params }) {
@@ -25,7 +27,7 @@ export async function POST(req, { params }) {
   if (!session?.user) return NextResponse.json({ error: "Login dulu untuk membalas." }, { status: 401 });
   if (!forumConfigured()) return NextResponse.json({ error: "Supabase belum dikonfigurasi." }, { status: 503 });
   const { body } = await req.json().catch(() => ({}));
-  const b = String(body || "").trim();
+  const b = cleanRichText(body);
   if (!b || b.length > 20000) return NextResponse.json({ error: "Balasan wajib diisi (maks 20.000 karakter)." }, { status: 400 });
   const sb = getSupabase();
   const { data: topic } = await sb.from("forum_topics").select("id").eq("id", id).maybeSingle();

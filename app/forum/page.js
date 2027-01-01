@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import Avatar from "../../components/Avatar";
-import MarkdownEditor from "../../components/MarkdownEditor";
+import RichTextEditor from "../../components/RichTextEditor";
 import { formatTanggal, excerpt } from "../../lib/clientImage";
 
 export default function ForumPage() {
@@ -51,8 +51,8 @@ export default function ForumPage() {
           <p className="label">Topik Baru</p>
           <input className="input" placeholder="Judul topik" value={form.title} maxLength={160}
             onChange={(e) => setForm({ ...form, title: e.target.value })} required />
-          <MarkdownEditor height={224} required ariaLabel="Isi topik (Markdown)"
-            placeholder={"Isi topik. Mendukung Markdown: **tebal**, *miring*, - daftar, > kutipan."}
+          <RichTextEditor height={224} required ariaLabel="Isi topik"
+            placeholder="Isi topik…"
             value={form.body} onChange={(body) => setForm((f) => ({ ...f, body }))} />
           {msg && <p className="text-sm text-red-700">{msg}</p>}
           <button className="btn" disabled={busy}>{busy ? "Mengirim…" : "Terbitkan Topik"}</button>

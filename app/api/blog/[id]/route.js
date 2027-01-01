@@ -4,6 +4,8 @@ import { getSupabase } from "../../../../lib/supabase";
 import { forumConfigured, isMissingTable, canDelete, authorFromSession } from "../../../../lib/forum";
 import { getPost, validCover, BLOG_MISSING_MSG } from "../../../../lib/blog";
 
+import { cleanRichText } from "../../../../lib/richtext";
+
 export const dynamic = "force-dynamic";
 
 export async function GET(_req, { params }) {
@@ -40,7 +42,7 @@ export async function PATCH(req, { params }) {
   if (!isOwner(session, post)) return NextResponse.json({ error: "Hanya penulis yang bisa mengedit artikel ini." }, { status: 403 });
   const { title, body, cover_url } = await req.json().catch(() => ({}));
   const t = String(title || "").trim();
-  const b = String(body || "").trim();
+  const b = cleanRichText(body);
   const cover = validCover(cover_url);
   if (t.length < 3 || t.length > 200) return NextResponse.json({ error: "Judul harus 3–200 karakter." }, { status: 400 });
   if (!b || b.length > 50000) return NextResponse.json({ error: "Isi artikel wajib diisi (maks 50.000 karakter)." }, { status: 400 });
