@@ -15,6 +15,12 @@ responsif.
   kosong, otomatis memakai data lokal `data/items.json` (8.502 item hasil scraping
   HTML Coryn Club).
 - **Boss** (`/boss`) — dari tabel `bosdef` Supabase (nama, tipe, elemen, spawn, stat, gambar).
+- **Ava** (`/ava`) — galeri avatar dari tabel `avatar` Supabase (cari nama, klik
+  gambar untuk besar) + mode **Coba Pakaian 3D**: model karakter procedural
+  buatan sendiri (Three.js, bukan aset Toram asli), pilih avatar, pakaian dari
+  tabel `appview`, dan additional; gambar database jadi tekstur pakaian + latar
+  referensi, bentuk additional mengikuti nama (topi/sayap/telinga/mahkota/pita).
+  Representasi saja — gambar layer transparan tidak tersedia di database.
 - **Event** (`/event`) — 13 event channel Discord via API Neura
   (`neurapi.neurawiki.my.id`), embed terbaru + terlama.
 - **Dye** (`/dye`) — dye senjata bulan berjalan, scraping HTML

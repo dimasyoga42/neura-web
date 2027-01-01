@@ -10,7 +10,7 @@ const ui = Inter({ subsets: ["latin"], weight: ["400", "500", "600", "700"], var
 export const metadata = { title: "Neura — Database Toram Online", description: "Pencarian item, boss, event, dan dye Toram Online berbahasa Indonesia." };
 export const viewport = { width: "device-width", initialScale: 1 };
 
-const footLinks = [["/item", "Item"], ["/boss", "Boss"], ["/event", "Event"], ["/dye", "Dye"], ["/kalkulator", "Kalkulator"], ["/build", "Build"], ["/forum", "Forum"], ["/blog", "Blog"]];
+const footLinks = [["/item", "Item"], ["/boss", "Boss"], ["/ava", "Ava"], ["/event", "Event"], ["/dye", "Dye"], ["/kalkulator", "Kalkulator"], ["/build", "Build"], ["/forum", "Forum"], ["/blog", "Blog"]];
 
 export default function RootLayout({ children }) {
   return (

@@ -8,6 +8,7 @@ export const dynamic = "force-dynamic";
 const features = [
   { href: "/item", title: "Pencarian Item", desc: "Cari berdasarkan nama, kategori, atau filter stat seperti Critical Rate dan ATK %." },
   { href: "/boss", title: "Database Boss", desc: "Boss dari tabel bosdef Supabase: tipe, elemen, spawn, dan stat lengkap." },
+  { href: "/ava", title: "Ava & Coba Pakaian", desc: "Galeri avatar Toram plus pratinjau 3D procedural: pilih avatar, pakaian, dan additional." },
   { href: "/event", title: "Event Toram", desc: "13 event dari channel Discord, embed terbaru dan terlama." },
   { href: "/dye", title: "Dye Bulan Ini", desc: "Warna dye senjata per boss bulan berjalan, lengkap dengan swatch warnanya." },
   { href: "/kalkulator", title: "Kalkulator Stat", desc: "Hitung stat karakter dari equipment, senjata, refine, dan crysta yang dipakai." },
@@ -61,7 +62,7 @@ export default async function Home() {
       <section>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-serif text-3xl font-semibold tracking-tight">Indeks Neura</h2>
-          <p className="label">Delapan fitur utama</p>
+          <p className="label">Sembilan fitur utama</p>
         </div>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           {features.map((f, i) => (
