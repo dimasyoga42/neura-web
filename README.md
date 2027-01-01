@@ -52,7 +52,7 @@ Pilih salah satu (atau keduanya):
 
 ## Deploy ke Vercel
 
-Repo ini siap deploy: import repo GitHub `dimasyoga42/neura` di
+Repo ini siap deploy: import repo GitHub `dimasyoga42/neura-web` di
 [vercel.com/new](https://vercel.com/new) (framework terdeteksi Next.js otomatis),
 lalu isi **Environment Variables** berikut sebelum/sesudah deploy pertama:
 
