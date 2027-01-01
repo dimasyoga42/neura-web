@@ -10,16 +10,16 @@ export default async function DyePage() {
   const rows = [...custom, ...dye.rows];
   return (
     <div className="space-y-5">
-      <h1 className="text-3xl font-extrabold">🎨 Dye Bulan Ini {dye.month && <span className="text-amber-300">({dye.month})</span>}</h1>
-      <p className="text-sm text-slate-400">Sumber: <a className="text-teal-300 underline" href="https://tanaka0.work/AIO/en/DyePredictor/ColorWeapon" target="_blank" rel="noreferrer">tanaka0.work</a> • {rows.length} boss</p>
-      {error && <div className="card text-red-200">{error}</div>}
+      <div className="border-b border-[#dddad2] pb-4"><p className="label">Prakiraan Dye</p><h1 className="page-title mt-1">Dye Bulan Ini {dye.month && <span className="text-[#364f6a]">({dye.month})</span>}</h1></div>
+      <p className="text-sm text-zinc-500">Sumber: <a className="text-[#364f6a] underline" href="https://tanaka0.work/AIO/en/DyePredictor/ColorWeapon" target="_blank" rel="noreferrer">tanaka0.work</a> • {rows.length} boss</p>
+      {error && <div className="card text-red-700">{error}</div>}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {rows.map((r, i) => (
           <div key={i} className="card flex items-center gap-3 !p-4">
-            <span className="h-10 w-10 shrink-0 rounded-lg border border-white/20" style={{ background: r.hex || "#334155" }} />
+            <span className="h-10 w-10 shrink-0 rounded-md border border-[#cfcbc2]" style={{ background: r.hex || "#e7e4da" }} />
             <div>
               <p className="font-medium">{r.boss}</p>
-              <p className="text-sm text-slate-400">{r.code}{r.hex ? ` • ${r.hex}` : ""}</p>
+              <p className="text-sm text-zinc-500">{r.code}{r.hex ? ` • ${r.hex}` : ""}</p>
             </div>
           </div>
         ))}

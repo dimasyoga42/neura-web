@@ -1,14 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --color-night: #0b1020;
-  --color-panel: #141b33;
-  --color-gold: #f5c451;
-  --color-mint: #5eead4;
+  --color-paper: #f3f2ee;
+  --color-surface: #fffefb;
+  --color-ink: #17191c;
+  --color-steel: #364f6a;
+  --color-line: #dddad2;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: Georgia, "Times New Roman", ui-serif, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
-body { background: radial-gradient(1200px 600px at 80% -10%, #24306b 0%, transparent 60%), radial-gradient(900px 500px at -10% 20%, #123a3a 0%, transparent 55%), #0b1020; color: #e7ebf7; min-height: 100vh; }
-.card { @apply rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur transition hover:border-amber-300/40 hover:bg-white/[.07]; }
-.btn { @apply inline-flex items-center gap-2 rounded-xl bg-amber-400 px-4 py-2 font-semibold text-slate-900 transition hover:bg-amber-300 disabled:opacity-50; }
-.btn-ghost { @apply inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2 font-medium transition hover:bg-white/10 disabled:opacity-50; }
-.input { @apply w-full rounded-xl border border-white/15 bg-slate-900/70 px-3 py-2 text-slate-100 placeholder:text-slate-500 focus:border-amber-300/60 focus:outline-none; }
-.badge { @apply inline-block rounded-full bg-teal-300/15 px-2.5 py-0.5 text-xs font-medium text-teal-200; }
+
+body {
+  background: #f3f2ee;
+  color: #17191c;
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+.page-title { @apply font-serif text-3xl font-semibold tracking-tight text-[#17191c]; }
+.label { @apply font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#364f6a]; }
+.card { @apply rounded-md border border-[#dddad2] bg-[#fffefb] p-5 transition-colors hover:border-[#364f6a]/50; }
+.btn { @apply inline-flex items-center gap-2 rounded bg-[#364f6a] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#2b4057] disabled:opacity-50; }
+.btn-ghost { @apply inline-flex items-center gap-2 rounded border border-[#cfcbc2] bg-[#fffefb] px-4 py-2 text-sm font-medium text-[#17191c] transition-colors hover:border-[#364f6a]/60 hover:text-[#364f6a] disabled:opacity-50; }
+.input { @apply w-full rounded border border-[#cfcbc2] bg-white px-3 py-2 text-sm text-[#17191c] placeholder:text-zinc-400 focus:border-[#364f6a] focus:outline-none focus:ring-1 focus:ring-[#364f6a]/30 disabled:bg-[#f3f2ee] disabled:text-zinc-400; }
+.badge { @apply inline-block rounded-sm border border-[#dddad2] bg-[#f3f2ee] px-2 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wide text-[#364f6a]; }

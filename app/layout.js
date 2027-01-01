@@ -11,7 +11,7 @@ export default function RootLayout({ children }) {
         <Providers>
           <Nav />
           <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
-          <footer className="border-t border-white/10 py-6 text-center text-sm text-slate-400">
+          <footer className="border-t border-[#dddad2] py-6 text-center text-sm text-zinc-500">
             Neura • Data item: Supabase toramrestapi / scraping Coryn Club • Dye: tanaka0.work • Event: API Neura
           </footer>
         </Providers>

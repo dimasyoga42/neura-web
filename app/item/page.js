@@ -17,45 +17,77 @@ export default function ItemPage() {
   const reset = (fn) => (e) => { fn(e.target.value); setPage(1); };
   return (
     <div className="space-y-5">
-      <h1 className="text-3xl font-extrabold">🎒 Pencarian Item</h1>
-      <div className="card grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <input className="input" placeholder="Nama item…" value={q} onChange={reset(setQ)} />
-        <select className="input" value={category} onChange={reset(setCategory)}>
-          <option value="">Semua kategori</option>
-          {(data?.categories || []).map((c) => <option key={c}>{c}</option>)}
-        </select>
-        <select className="input" value={stat} onChange={reset(setStat)}>
-          <option value="">Filter stat…</option>
-          {(data?.stats || []).map((s) => <option key={s}>{s}</option>)}
-        </select>
-        <input className="input" type="number" placeholder="Nilai minimum" value={min} disabled={!stat} onChange={(e) => { setMin(e.target.value); setPage(1); }} />
+      <div className="border-b border-[#dddad2] pb-4">
+        <p className="label">Indeks Item</p>
+        <h1 className="page-title mt-1">Pencarian Item</h1>
       </div>
-      <p className="text-sm text-slate-400">{loading ? "Memuat…" : `${data?.total?.toLocaleString("id-ID")} item ditemukan • sumber: ${data?.source}`}</p>
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {(data?.items || []).map((it) => (
-          <div key={it.id} className="card cursor-pointer" onClick={() => setOpen(open === it.id ? null : it.id)}>
-            <div className="flex items-start justify-between gap-2">
-              <h3 className="font-semibold">{it.ItemName}</h3>
-              {it._stat != null && <span className="badge">{stat} +{it._stat}</span>}
+      <div className="grid items-start gap-6 lg:grid-cols-[260px_1fr]">
+        <aside className="card space-y-4 lg:sticky lg:top-20">
+          <h2 className="label">Filter</h2>
+          <label className="block space-y-1.5">
+            <span className="text-sm font-medium">Nama item</span>
+            <input className="input" placeholder="Nama item…" value={q} onChange={reset(setQ)} />
+          </label>
+          <label className="block space-y-1.5">
+            <span className="text-sm font-medium">Kategori</span>
+            <select className="input" value={category} onChange={reset(setCategory)}>
+              <option value="">Semua kategori</option>
+              {(data?.categories || []).map((c) => <option key={c}>{c}</option>)}
+            </select>
+          </label>
+          <label className="block space-y-1.5">
+            <span className="text-sm font-medium">Stat</span>
+            <select className="input" value={stat} onChange={reset(setStat)}>
+              <option value="">Filter stat…</option>
+              {(data?.stats || []).map((s) => <option key={s}>{s}</option>)}
+            </select>
+          </label>
+          <label className="block space-y-1.5">
+            <span className="text-sm font-medium">Nilai minimum</span>
+            <input className="input" type="number" placeholder="Nilai minimum" value={min} disabled={!stat} onChange={(e) => { setMin(e.target.value); setPage(1); }} />
+          </label>
+        </aside>
+
+        <section className="min-w-0 space-y-4">
+          <p className="text-sm text-zinc-500">{loading ? "Memuat…" : `${data?.total?.toLocaleString("id-ID")} item ditemukan • sumber: ${data?.source}`}</p>
+          <div className="overflow-hidden rounded-md border border-[#dddad2] bg-[#fffefb]">
+            <div className="hidden grid-cols-[1fr_auto] gap-4 border-b border-[#dddad2] bg-[#f3f2ee] px-4 py-2.5 sm:grid">
+              <span className="label">Item / Efek</span>
+              <span className="label text-right">{stat || "Detail"}</span>
             </div>
-            <p className="mt-1 text-sm text-slate-400">{it.Category} • Jual {Number(it.SellPrice || 0).toLocaleString("id-ID")} spina</p>
-            <pre className="mt-2 whitespace-pre-wrap text-sm text-slate-300">{String(it.Effects || "—").split(/[;|]/).join("\n")}</pre>
-            {open === it.id && (
-              <div className="mt-3 space-y-1 border-t border-white/10 pt-3 text-sm text-slate-300">
-                {it.Process && <p><b>Process:</b> {it.Process}</p>}
-                {it.Duration && <p><b>Durasi:</b> {it.Duration}</p>}
-                {it.ObtainedFrom && <p><b>Diperoleh dari:</b><br />{it.ObtainedFrom}</p>}
-                {it.RecipeMaterials && <p><b>Bahan resep:</b><br />{it.RecipeMaterials}</p>}
-                {it.Link && <a className="text-teal-300 underline" href={it.Link} target="_blank" rel="noreferrer">Lihat di Coryn Club</a>}
-              </div>
-            )}
+            <div className="divide-y divide-[#dddad2]">
+              {(data?.items || []).map((it) => (
+                <article key={it.id} className="cursor-pointer px-4 py-3.5 hover:bg-[#f3f2ee]/70" onClick={() => setOpen(open === it.id ? null : it.id)}>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <h3 className="font-medium leading-snug">{it.ItemName}</h3>
+                      <p className="mt-0.5 text-sm text-zinc-500">{it.Category} • Jual {Number(it.SellPrice || 0).toLocaleString("id-ID")} spina</p>
+                    </div>
+                    {it._stat != null && <span className="badge shrink-0">{stat} +{it._stat}</span>}
+                  </div>
+                  <pre className="mt-2 whitespace-pre-wrap font-sans text-sm leading-relaxed text-zinc-600">{String(it.Effects || "—").split(/[;|]/).join("\n")}</pre>
+                  {open === it.id && (
+                    <div className="mt-3 space-y-1 border-t border-[#dddad2] pt-3 text-sm leading-relaxed text-zinc-600">
+                      {it.Process && <p><b className="text-[#17191c]">Process:</b> {it.Process}</p>}
+                      {it.Duration && <p><b className="text-[#17191c]">Durasi:</b> {it.Duration}</p>}
+                      {it.ObtainedFrom && <p><b className="text-[#17191c]">Diperoleh dari:</b><br />{it.ObtainedFrom}</p>}
+                      {it.RecipeMaterials && <p><b className="text-[#17191c]">Bahan resep:</b><br />{it.RecipeMaterials}</p>}
+                      {it.Link && <a className="font-medium text-[#364f6a] underline underline-offset-4" href={it.Link} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>Lihat di Coryn Club</a>}
+                    </div>
+                  )}
+                </article>
+              ))}
+              {!loading && (data?.items || []).length === 0 && (
+                <p className="px-4 py-8 text-center text-sm text-zinc-500">Tidak ada item yang cocok dengan filter ini.</p>
+              )}
+            </div>
           </div>
-        ))}
-      </div>
-      <div className="flex items-center justify-center gap-3">
-        <button className="btn-ghost" disabled={page <= 1} onClick={() => setPage(page - 1)}>← Sebelumnya</button>
-        <span>Halaman {page}</span>
-        <button className="btn-ghost" disabled={!data || page * 24 >= data.total} onClick={() => setPage(page + 1)}>Berikutnya →</button>
+          <div className="flex items-center justify-center gap-3 text-sm">
+            <button className="btn-ghost" disabled={page <= 1} onClick={() => setPage(page - 1)}>← Sebelumnya</button>
+            <span className="text-zinc-600">Halaman {page}</span>
+            <button className="btn-ghost" disabled={!data || page * 24 >= data.total} onClick={() => setPage(page + 1)}>Berikutnya →</button>
+          </div>
+        </section>
       </div>
     </div>
   );

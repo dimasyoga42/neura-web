@@ -13,12 +13,12 @@ function EmbedCard({ label, msg }) {
       <p className="badge">{label} • {date}</p>
       {embeds.map((e, i) => (
         <div key={i} className="mt-3">
-          {e.title && <h3 className="font-bold">{cleanText(e.title)}</h3>}
-          {e.description && <p className="mt-1 whitespace-pre-wrap text-sm text-slate-300">{cleanText(e.description).slice(0, 1500)}</p>}
-          {e.image?.url && <img src={e.image.url} alt={e.title || "event"} className="mt-3 max-h-72 w-full rounded-xl object-cover" loading="lazy" />}
+          {e.title && <h3 className="font-semibold">{cleanText(e.title)}</h3>}
+          {e.description && <p className="mt-1 whitespace-pre-wrap text-sm text-zinc-700">{cleanText(e.description).slice(0, 1500)}</p>}
+          {e.image?.url && <img src={e.image.url} alt={e.title || "event"} className="mt-3 max-h-72 w-full rounded-md object-cover" loading="lazy" />}
         </div>
       ))}
-      {msg.content && <p className="mt-2 whitespace-pre-wrap text-sm text-slate-300">{cleanText(msg.content)}</p>}
+      {msg.content && <p className="mt-2 whitespace-pre-wrap text-sm text-zinc-700">{cleanText(msg.content)}</p>}
     </div>
   );
 }
@@ -36,14 +36,14 @@ export default async function EventPage({ searchParams }) {
   }
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-extrabold">🎉 Event Toram</h1>
+      <div className="border-b border-[#dddad2] pb-4"><p className="label">Arsip Event</p><h1 className="page-title mt-1">Event Toram</h1></div>
       {custom.length > 0 && (
         <section className="grid gap-4 sm:grid-cols-2">
           {custom.map((ev) => (
-            <div key={ev.id} className="card border-amber-300/30">
+            <div key={ev.id} className="card border-[#364f6a]/40">
               <p className="badge">Event tambahan {ev.date ? `• ${ev.date}` : ""}</p>
-              <h3 className="mt-2 font-bold">{ev.name}</h3>
-              <p className="mt-1 whitespace-pre-wrap text-sm text-slate-300">{ev.description}</p>
+              <h3 className="mt-2 font-semibold">{ev.name}</h3>
+              <p className="mt-1 whitespace-pre-wrap text-sm text-zinc-700">{ev.description}</p>
             </div>
           ))}
         </section>
@@ -53,17 +53,17 @@ export default async function EventPage({ searchParams }) {
           <Link key={c.id} href={`/event?id=${c.id}`} className={c.id === id ? "btn" : "btn-ghost"}>{c.name}</Link>
         ))}
       </section>
-      {error && <div className="card text-red-200">{error}</div>}
+      {error && <div className="card text-red-700">{error}</div>}
       {channel && detail && (
         <section className="space-y-4">
-          <h2 className="text-xl font-bold">{channel.name} <span className="text-sm font-normal text-slate-400">({detail.total} pesan)</span></h2>
+          <h2 className="text-xl font-semibold">{channel.name} <span className="text-sm font-normal text-zinc-500">({detail.total} pesan)</span></h2>
           <div className="grid gap-4 lg:grid-cols-2">
-            <EmbedCard label="🆕 Terbaru" msg={detail.newest} />
-            {detail.total > 1 && <EmbedCard label="🕰️ Terlama" msg={detail.oldest} />}
+            <EmbedCard label="Terbaru" msg={detail.newest} />
+            {detail.total > 1 && <EmbedCard label="Terlama" msg={detail.oldest} />}
           </div>
         </section>
       )}
-      {!channel && <p className="text-slate-300">Pilih event di atas untuk melihat embed terbaru dan terlamanya.</p>}
+      {!channel && <p className="text-zinc-700">Pilih event di atas untuk melihat embed terbaru dan terlamanya.</p>}
     </div>
   );
 }
