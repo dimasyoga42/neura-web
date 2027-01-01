@@ -76,8 +76,8 @@ export default function BlogDetailPage({ params }) {
   if (data.error && !data.post)
     return (
       <div className="space-y-4">
-        <div className="card border-[#33506e]/40 text-sm text-zinc-700">{data.error}</div>
-        <Link href="/blog" className="text-sm text-[#33506e] underline">Kembali ke blog</Link>
+        <div className="card border-[#44443f]/40 text-sm text-zinc-700">{data.error}</div>
+        <Link href="/blog" className="text-sm text-[#44443f] underline">Kembali ke blog</Link>
       </div>
     );
 
@@ -85,7 +85,7 @@ export default function BlogDetailPage({ params }) {
   const comments = post.comments || [];
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <Link href="/blog" className="text-sm text-[#33506e] underline">← Semua artikel</Link>
+      <Link href="/blog" className="text-sm text-[#44443f] underline">← Semua artikel</Link>
 
       {editing ? (
         <form onSubmit={saveEdit} className="card space-y-3">
@@ -101,7 +101,7 @@ export default function BlogDetailPage({ params }) {
               <input type="file" accept="image/*" className="hidden" onChange={pickCover} />
             </label>
           </div>
-          {form.cover_url && <img src={form.cover_url} alt="Pratinjau sampul" className="max-h-56 w-full rounded-lg border border-[#e0dbce] object-cover" />}
+          {form.cover_url && <img src={form.cover_url} alt="Pratinjau sampul" className="max-h-56 w-full rounded-lg border border-[#e6e4dc] object-cover" />}
           <RichTextEditor height={384} required ariaLabel="Isi artikel"
             placeholder="Isi artikel…"
             value={form.body} onChange={(body) => setForm((f) => ({ ...f, body }))} />
@@ -113,11 +113,11 @@ export default function BlogDetailPage({ params }) {
         </form>
       ) : (
         <article className="card overflow-hidden p-0">
-          {post.cover_url && <img src={post.cover_url} alt="" className="aspect-[16/8] w-full border-b border-[#e0dbce] object-cover" referrerPolicy="no-referrer" />}
+          {post.cover_url && <img src={post.cover_url} alt="" className="aspect-[16/8] w-full border-b border-[#e6e4dc] object-cover" referrerPolicy="no-referrer" />}
           <div className="p-4 sm:p-6">
             <p className="label">Artikel Blog</p>
             <h1 className="page-title mt-1">{post.title}</h1>
-            <div className="mt-4 flex flex-wrap items-center gap-3 border-b border-[#e0dbce] pb-4">
+            <div className="mt-4 flex flex-wrap items-center gap-3 border-b border-[#e6e4dc] pb-4">
               <Avatar name={post.author_name} src={post.author_avatar} size={44} />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-medium">{post.author_name}</p>
@@ -132,7 +132,7 @@ export default function BlogDetailPage({ params }) {
               )}
             </div>
             <div className="pt-4"><Markdown text={post.body} /></div>
-            <div className="mt-6 flex items-center gap-2 border-t border-[#e0dbce] pt-4">
+            <div className="mt-6 flex items-center gap-2 border-t border-[#e6e4dc] pt-4">
               <LikeButton key={`${post.like_count}-${post.liked_by_me}`} postId={post.id} initialCount={post.like_count || 0} initialLiked={post.liked_by_me} />
               <span className="text-sm text-zinc-500">{comments.length} komentar</span>
             </div>

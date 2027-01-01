@@ -73,12 +73,12 @@ export default function ProfilPage() {
   if (status === "loading")
     return (
       <div className="mx-auto w-full max-w-3xl space-y-5 pt-2 sm:pt-6" aria-busy="true">
-        <div className="hero h-36 rounded-2xl sm:h-44" />
+        <div className="h-10 w-48 animate-pulse rounded bg-[#efeee8]" />
         <div className="card flex items-center gap-4">
-          <span className="h-20 w-20 shrink-0 animate-pulse rounded-full bg-[#e8e2d2]" />
+          <span className="h-20 w-20 shrink-0 animate-pulse rounded-full bg-[#efeee8]" />
           <div className="space-y-2">
-            <span className="block h-5 w-44 animate-pulse rounded bg-[#e8e2d2]" />
-            <span className="block h-4 w-60 max-w-full animate-pulse rounded bg-[#efe9da]" />
+            <span className="block h-5 w-44 animate-pulse rounded bg-[#efeee8]" />
+            <span className="block h-4 w-60 max-w-full animate-pulse rounded bg-[#f4f3ef]" />
           </div>
         </div>
         <p className="text-sm text-zinc-500">Memuat profil…</p>
@@ -88,10 +88,10 @@ export default function ProfilPage() {
   if (status !== "authenticated")
     return (
       <div className="mx-auto w-full max-w-3xl space-y-5 pt-2 sm:pt-6">
-        <div className="hero relative overflow-hidden rounded-2xl px-5 py-10 text-[#f4f1ea] sm:px-8">
-          <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#e3c078]">— Akun</p>
-          <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight text-white sm:text-4xl">Profil</h1>
-          <p className="mt-2 max-w-md text-sm text-[#f4f1ea]">
+        <div className="page-head">
+          <p className="label">Akun</p>
+          <h1 className="page-title mt-1">Profil</h1>
+          <p className="mt-2 max-w-md text-sm text-zinc-600">
             Login untuk melihat statistik aktivitasmu dan mengatur nama serta foto profil.
           </p>
         </div>
@@ -120,68 +120,47 @@ export default function ProfilPage() {
 
   return (
     <div className="mx-auto w-full max-w-3xl space-y-5 pt-2 sm:pt-6">
-      {/* Header sampul */}
-      <header className="panel">
-        <div className="hero relative overflow-hidden px-5 pb-14 pt-7 text-[#f4f1ea] sm:px-8 sm:pb-16 sm:pt-9">
-          <span aria-hidden="true" className="pointer-events-none absolute -right-2 top-1/2 -translate-y-1/2 select-none font-serif text-[7rem] font-semibold leading-none text-[#f4f1ea]/[0.07] sm:text-[10rem]">
-            N.
-          </span>
-          <p className="relative font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#e3c078]">— Akun Neura</p>
-          <p className="relative mt-2 max-w-sm font-serif text-lg italic text-[#f4f1ea] sm:text-xl">
-            Arsip perjalananmu di Toram.
-          </p>
-        </div>
-        <div className="relative bg-[#fffdf8] px-5 pb-5 sm:px-8 sm:pb-6">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:gap-5">
-            <Avatar
-              name={displayName}
-              src={form.avatar_url}
-              size={112}
-              className="-mt-14 shrink-0 ring-4 ring-[#fffdf8] shadow-[0_10px_24px_rgba(16,22,31,0.18)] sm:-mt-16"
-            />
-            <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                <h1 className="min-w-0 break-words font-serif text-[1.7rem] font-bold leading-tight tracking-tight text-[#10161f] sm:text-3xl">
-                  {displayName}
-                </h1>
-                <span className={role === "admin"
-                  ? "inline-block shrink-0 rounded-full border border-[#8a6420] bg-[#b4832f] px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wide text-white"
-                  : "inline-block shrink-0 rounded-full border border-[#33506e] bg-[#33506e] px-2.5 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wide text-white"}>
-                  {role === "admin" ? "Admin" : "Pengguna"}
-                </span>
-              </div>
-              {email && <p className="mt-1 break-all text-sm font-medium text-[#3f4753]">{email}</p>}
-              {memberSince && <p className="mt-0.5 text-[13px] text-[#5b636e]">Bergabung sejak {memberSince}</p>}
+      <header className="border-b border-[#e6e4dc] pb-6">
+        <p className="label">Akun Neura</p>
+        <div className="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-5">
+          <Avatar name={displayName} src={form.avatar_url} size={88} className="shrink-0" />
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+              <h1 className="min-w-0 break-words font-serif text-[1.7rem] font-semibold leading-tight tracking-tight sm:text-3xl">
+                {displayName}
+              </h1>
+              <span className="badge">{role === "admin" ? "Admin" : "Pengguna"}</span>
             </div>
-            <button type="button" className="btn-ghost shrink-0 self-start sm:self-end" onClick={() => setTab("edit")}>
-              Edit Profil
-            </button>
+            {email && <p className="mt-1 break-all text-sm text-zinc-600">{email}</p>}
+            {memberSince && <p className="mt-0.5 text-[13px] text-zinc-500">Bergabung sejak {memberSince}</p>}
           </div>
-
+          <button type="button" className="btn-ghost shrink-0 self-start sm:self-center" onClick={() => setTab("edit")}>
+            Edit Profil
+          </button>
+        </div>
           {/* Statistik aktivitas */}
-          <dl className="mt-6 grid grid-cols-3 gap-2 sm:gap-3">
+          <dl className="mt-6 grid grid-cols-3 gap-6 border-t border-[#e6e4dc] pt-5">
             {statCards.map((s) => (
               <button
                 key={s.kind}
                 type="button"
                 onClick={() => { setTab("aktivitas"); setFilter(s.kind); }}
-                className="min-w-0 rounded-xl border border-[#d5cfbe] bg-[#f4f1ea] px-2.5 py-3 text-center transition-[border-color,background-color] hover:border-[#b4832f] hover:bg-[#efe9da] sm:px-4 sm:text-left"
+                className="min-w-0 text-left"
                 aria-label={`Lihat ${s.label.toLowerCase()} terakhir`}
               >
-                <dd className="font-serif text-2xl font-semibold leading-none text-[#161a20] sm:text-3xl">
+                <dd className="font-serif text-2xl font-semibold leading-none text-[#1c1c1a] sm:text-3xl">
                   {info ? s.value : "–"}
                 </dd>
-                <dt className="mt-1.5 font-mono text-[9px] font-bold uppercase leading-snug tracking-[0.08em] text-[#28425c] sm:text-[11px] sm:tracking-[0.14em]">
+                <dt className="mt-1.5 text-[10px] font-semibold uppercase leading-snug tracking-[0.12em] text-zinc-500 sm:text-[11px]">
                   {s.label}
                 </dt>
               </button>
             ))}
           </dl>
-        </div>
       </header>
 
       {/* Tab */}
-      <div className="grid grid-cols-2 gap-2 sm:flex" role="tablist" aria-label="Bagian profil">
+      <div className="flex gap-2 border-b border-[#e6e4dc]" role="tablist" aria-label="Bagian profil">
         {[
           { key: "aktivitas", label: "Aktivitas Terakhir" },
           { key: "edit", label: "Edit Profil" },
@@ -193,8 +172,8 @@ export default function ProfilPage() {
             aria-selected={tab === t.key}
             onClick={() => setTab(t.key)}
             className={tab === t.key
-              ? "min-h-11 rounded-full bg-[#10161f] px-4 py-2 text-sm font-semibold text-[#f4f1ea] shadow-[0_4px_14px_rgba(16,22,31,0.25)]"
-              : "min-h-11 rounded-full border border-[#d5cfbe] bg-[#fffdf8] px-4 py-2 text-sm font-medium text-[#161a20] transition-[border-color,color] hover:border-[#b4832f]/70 hover:text-[#33506e]"}
+              ? "min-h-11 border-b-2 border-[#a97a2f] px-3 py-2 text-sm font-semibold text-[#1c1c1a]"
+              : "min-h-11 border-b-2 border-transparent px-3 py-2 text-sm font-medium text-zinc-500 transition-colors hover:text-[#1c1c1a]"}
           >
             {t.label}
           </button>
@@ -211,8 +190,8 @@ export default function ProfilPage() {
                 aria-pressed={filter === f.key}
                 onClick={() => setFilter(f.key)}
                 className={filter === f.key
-                  ? "rounded-full bg-[#33506e] px-3 py-1.5 text-xs font-semibold text-white"
-                  : "rounded-full border border-[#d5cfbe] bg-white px-3 py-1.5 text-xs font-medium text-zinc-600 transition-[border-color,color] hover:border-[#b4832f]/70 hover:text-[#33506e]"}
+                  ? "rounded-full bg-[#44443f] px-3 py-1.5 text-xs font-semibold text-white"
+                  : "rounded-full border border-[#d8d5cb] bg-white px-3 py-1.5 text-xs font-medium text-zinc-600 transition-[border-color,color] hover:border-[#a97a2f]/70 hover:text-[#44443f]"}
               >
                 {f.label}
               </button>
@@ -222,13 +201,13 @@ export default function ProfilPage() {
           {!info ? (
             <p className="text-sm text-zinc-500">Memuat aktivitas…</p>
           ) : shownActivity.length ? (
-            <ul className="divide-y divide-[#e0dbce]">
+            <ul className="divide-y divide-[#e6e4dc]">
               {shownActivity.map((item) => (
                 <li key={`${item.kind}-${item.id}`}>
                   <Link href={ACTIVITY_KINDS[item.kind].href(item.id)} className="group flex items-start gap-3 py-3 sm:items-center">
                     <span className="min-w-0 flex-1">
                       <span className="badge">{ACTIVITY_KINDS[item.kind].label}</span>
-                      <span className="mt-1.5 block break-words text-sm font-semibold leading-snug text-[#10161f] group-hover:text-[#33506e] group-hover:underline group-hover:decoration-[#b4832f]/60 group-hover:underline-offset-2">
+                      <span className="mt-1.5 block break-words text-sm font-semibold leading-snug text-[#1c1c1a] group-hover:text-[#44443f] group-hover:underline group-hover:decoration-[#a97a2f]/60 group-hover:underline-offset-2">
                         {item.title}
                       </span>
                       {fmtDate(item.date) && <span className="mt-0.5 block text-xs text-[#5b636e]">{fmtDate(item.date)}</span>}
@@ -250,9 +229,9 @@ export default function ProfilPage() {
       ) : (
         <form onSubmit={submit} className="card space-y-4" aria-label="Edit profil">
           <div className="flex items-center gap-4">
-            <Avatar name={displayName} src={form.avatar_url} size={72} className="ring-2 ring-[#e0dbce]" />
+            <Avatar name={displayName} src={form.avatar_url} size={72} className="ring-2 ring-[#e6e4dc]" />
             <div className="min-w-0">
-              <p className="break-words font-serif text-lg font-bold leading-tight text-[#10161f]">{displayName}</p>
+              <p className="break-words font-serif text-lg font-bold leading-tight text-[#1c1c1a]">{displayName}</p>
               <p className="break-all text-sm font-medium text-[#3f4753]">{email}</p>
               <span className="badge mt-1">{role === "admin" ? "Admin" : "Pengguna"}</span>
             </div>

@@ -86,7 +86,7 @@ export default function AvaPage() {
               </div>
               {[["Avatar", chosen.avatar], ["Pakaian", chosen.outfit], ["Additional", chosen.additional]].filter(([, v]) => v).map(([label, v]) => (
                 <article key={label} className="card flex items-center gap-4 !p-3">
-                  {v.image && <img src={v.image} alt={v.name} className="h-16 w-16 shrink-0 rounded-lg border border-[#e0dbce] object-cover" loading="lazy" />}
+                  {v.image && <img src={v.image} alt={v.name} className="h-16 w-16 shrink-0 rounded-lg border border-[#e6e4dc] object-cover" loading="lazy" />}
                   <span className="min-w-0"><span className="label block">{label}</span><span className="block truncate font-semibold">{v.name}</span></span>
                 </article>
               ))}
@@ -101,12 +101,12 @@ export default function AvaPage() {
       <input className="input sm:max-w-md" placeholder="Cari nama avatar…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Cari nama avatar" />
 
       {data && !data.configured && (
-        <div className="card border-[#33506e]/40 text-zinc-700">
+        <div className="card border-[#44443f]/40 text-zinc-700">
           Supabase belum dikonfigurasi, jadi data avatar dari tabel <b>avatar</b> belum tampil. Isi <code>NEXT_PUBLIC_SUPABASE_URL</code> dan key Supabase di <code>.env</code> (lihat .env.example), lalu restart.
         </div>
       )}
       {data?.missing && (
-        <div className="card border-[#33506e]/40 text-zinc-700">
+        <div className="card border-[#44443f]/40 text-zinc-700">
           Tabel <b>avatar</b> belum terbaca di Supabase{data.error ? <> (<code>{data.error}</code>)</> : null}. Pastikan tabelnya ada di project toramrestapi dan bisa diakses service key.
         </div>
       )}
@@ -126,9 +126,9 @@ export default function AvaPage() {
           <article key={a.id} className="card group overflow-hidden !p-0">
             <button type="button" onClick={() => a.image && setSelected(a)} className="block w-full text-left" aria-label={`Lihat ${a.name} lebih besar`}>
               {a.image ? (
-                <img src={a.image} alt={a.name} loading="lazy" className="aspect-[4/3] w-full border-b border-[#e0dbce] bg-[#f4f1ea] object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+                <img src={a.image} alt={a.name} loading="lazy" className="aspect-[4/3] w-full border-b border-[#e6e4dc] bg-[#f7f6f2] object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
               ) : (
-                <span className="flex aspect-[4/3] w-full items-center justify-center border-b border-[#e0dbce] bg-[#10161f] font-serif text-4xl font-semibold text-[#b4832f]">A.</span>
+                <span className="flex aspect-[4/3] w-full items-center justify-center border-b border-[#e6e4dc] bg-[#f7f6f2] font-serif text-4xl font-semibold text-[#a97a2f]">A.</span>
               )}
             </button>
             <div className="p-4 sm:p-5">
@@ -149,9 +149,9 @@ export default function AvaPage() {
       </>)}
 
       {selected && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#10161f]/85 p-4 backdrop-blur-sm" onClick={() => setSelected(null)} role="dialog" aria-modal="true" aria-label={selected.name}>
-          <figure className="max-h-full max-w-3xl overflow-auto rounded-2xl bg-[#fffdf8] shadow-2xl" onClick={(e) => e.stopPropagation()}>
-            <img src={selected.image} alt={selected.name} className="max-h-[75vh] w-full object-contain bg-[#f4f1ea]" />
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={() => setSelected(null)} role="dialog" aria-modal="true" aria-label={selected.name}>
+          <figure className="max-h-full max-w-3xl overflow-auto rounded-lg bg-white" onClick={(e) => e.stopPropagation()}>
+            <img src={selected.image} alt={selected.name} className="max-h-[75vh] w-full object-contain bg-[#f7f6f2]" />
             <figcaption className="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5">
               <span>
                 <span className="block font-serif text-xl font-semibold">{selected.name}</span>

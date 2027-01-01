@@ -170,7 +170,7 @@ export default function Dressing3D({ avatar, outfit, additional }) {
         const mat = (color, opts = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.75, metalness: 0.05, flatShading: true, ...opts });
 
         // Panggung + latar referensi foto avatar
-        add(scene, new THREE.CylinderGeometry(1.25, 1.4, 0.14, 36), mat(0x10161f), 0, -0.07, 0);
+        add(scene, new THREE.CylinderGeometry(1.25, 1.4, 0.14, 36), mat(0xd8d5cb), 0, -0.07, 0);
         add(scene, new THREE.TorusGeometry(1.25, 0.035, 10, 48), mat(0xb4832f, { metalness: 0.5, roughness: 0.35 }), 0, 0.01, 0, Math.PI / 2);
         if (avatarTex) add(scene, new THREE.PlaneGeometry(2.3, 2.9),
           new THREE.MeshBasicMaterial({ map: avatarTex, transparent: true, opacity: 0.3 }), 0, 1.55, -1.15);
@@ -304,7 +304,7 @@ export default function Dressing3D({ avatar, outfit, additional }) {
   if (failed) return <div className="card text-zinc-700">Pratinjau 3D gagal dimuat di perangkat ini. Gambar avatar/pakaian terpilih tetap bisa dilihat di kartu pilihan.</div>;
   return (
     <div>
-      <div ref={mountRef} className="hero h-[520px] w-full overflow-hidden rounded-2xl" role="img" aria-label="Model karakter 3D buatan Blender dengan warna mengikuti foto pakaian terpilih, bisa digeser untuk memutar" />
+      <div ref={mountRef} className="h-[520px] w-full overflow-hidden rounded-lg border border-[#e6e4dc] bg-[#f7f6f2]" role="img" aria-label="Model karakter 3D buatan Blender dengan warna mengikuti foto pakaian terpilih, bisa digeser untuk memutar" />
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <button type="button" onClick={() => setAuto((v) => !v)} className="btn min-h-10 px-4">{auto ? "Hentikan Putaran" : "Putar Otomatis"}</button>
         {[["perempuan", "Karakter Perempuan"], ["laki", "Karakter Laki-laki"]].map(([g, label]) => (
@@ -317,7 +317,7 @@ export default function Dressing3D({ avatar, outfit, additional }) {
         <div className="mt-3">
           <div className="flex flex-wrap gap-2" aria-label="Warna model dari foto pakaian">
             {swatches.map(([label, hex]) => (
-              <span key={label} className="inline-flex items-center gap-1.5 rounded-full border border-[#e0dbce] bg-[#fffdf8] py-1 pl-1.5 pr-2.5 text-xs text-zinc-600">
+              <span key={label} className="inline-flex items-center gap-1.5 rounded-full border border-[#e6e4dc] bg-[#ffffff] py-1 pl-1.5 pr-2.5 text-xs text-zinc-600">
                 <span className="h-4 w-4 rounded-full border border-black/10" style={{ backgroundColor: hexCss(hex) }} />
                 {label} {hexCss(hex)}
               </span>

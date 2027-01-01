@@ -9,6 +9,9 @@ import LikeButton from "../../../components/LikeButton";
 import ShareButton from "../../../components/ShareButton";
 import BuildStats, { BUILD_SLOT_LABELS, weaponLabel } from "../../../components/BuildStats";
 import { formatTanggal } from "../../../lib/clientImage";
+import GambarItem from "../../../components/GambarItem";
+import IkonToram from "../../../components/IkonToram";
+import { IKON_SLOT, IKON_SKILL_TREE, SKILL_TREE_DARI_SENJATA } from "../../../lib/aset-toram";
 
 const REFINE_LABEL = (r) => (!r ? "" : r <= 9 ? ` +${r}` : ` +${"ABCDEFGHIJKL"[r - 10] || r}`);
 function isOwner(session, row) {
@@ -70,8 +73,8 @@ export default function BuildDetailPage({ params }) {
   if (data.error && !data.build)
     return (
       <div className="space-y-4">
-        <div className="card border-[#33506e]/40 text-sm text-zinc-700">{data.error}</div>
-        <Link href="/build" className="text-sm text-[#33506e] underline">Kembali ke daftar build</Link>
+        <div className="card border-[#44443f]/40 text-sm text-zinc-700">{data.error}</div>
+        <Link href="/build" className="text-sm text-[#44443f] underline">Kembali ke daftar build</Link>
       </div>
     );
 
@@ -85,10 +88,10 @@ export default function BuildDetailPage({ params }) {
 
   return (
     <div className="space-y-5">
-      <Link href="/build" className="text-sm text-[#33506e] underline">← Semua build</Link>
+      <Link href="/build" className="text-sm text-[#44443f] underline">← Semua build</Link>
 
       <div className="page-head">
-        <p className="label">Build Karakter · {weaponLabel(cfg)} · Lv {cfg.level || "-"}</p>
+        <p className="label inline-flex items-center gap-2"><IkonToram peta={IKON_SKILL_TREE} kunci={SKILL_TREE_DARI_SENJATA[cfg.weaponType]} ukuran={20} />Build Karakter · {weaponLabel(cfg)} · Lv {cfg.level || "-"}</p>
         <h1 className="page-title mt-1">{build.name}</h1>
         <div className="mt-4 flex flex-wrap items-center gap-3">
           <Avatar name={build.author_name} src={build.author_avatar} size={44} />
@@ -131,20 +134,29 @@ export default function BuildDetailPage({ params }) {
       <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1fr)_380px]">
         <section className="card space-y-4">
           <h2 className="label">Equipment &amp; Crysta</h2>
-          <dl className="divide-y divide-[#e0dbce]">
+          <dl className="divide-y divide-[#e6e4dc]">
             {BUILD_SLOT_LABELS.map(([kind, label]) => {
               const s = cfg.slots?.[kind] || {};
               return (
                 <div key={kind} className="py-3 first:pt-0 last:pb-0">
-                  <dt className="label">{label}</dt>
-                  <dd className="mt-1 font-medium">
-                    {s.name || <span className="text-zinc-400">Kosong</span>}
-                    {s.name && REFINE_LABEL(s.refine)}
+                  <dt className="label inline-flex items-center gap-2">
+                    <IkonToram peta={IKON_SLOT} kunci={kind} ukuran={18} />
+                    {label}
+                  </dt>
+                  <dd className="mt-1.5 flex items-center gap-3 font-medium">
+                    {s.name ? <GambarItem id={s.itemId} nama={s.name} kategori={s.itemCategory} ukuran={44} /> : null}
+                    <span>
+                      {s.name || <span className="text-zinc-400">Kosong</span>}
+                      {s.name && REFINE_LABEL(s.refine)}
+                    </span>
                   </dd>
                   {s.effects && <dd className="mt-1 whitespace-pre-line font-mono text-[13px] leading-relaxed text-zinc-600">{s.effects}</dd>}
                   {s.crystaName && (
                     <dd className="mt-2 text-sm">
-                      <span className="badge mr-2">Crysta</span>{s.crystaName}
+                      <span className="inline-flex items-center gap-2.5">
+                        <GambarItem id={s.crystaId} nama={s.crystaName} kategori={s.crystaCategory} ukuran={32} />
+                        <span><span className="badge mr-2">Crysta</span>{s.crystaName}</span>
+                      </span>
                       {s.crystaEffects && <span className="mt-1 block whitespace-pre-line font-mono text-[13px] leading-relaxed text-zinc-600">{s.crystaEffects}</span>}
                     </dd>
                   )}
@@ -152,7 +164,7 @@ export default function BuildDetailPage({ params }) {
               );
             })}
           </dl>
-          <div className="border-t border-[#e0dbce] pt-3">
+          <div className="border-t border-[#e6e4dc] pt-3">
             <p className="label">Stat Karakter</p>
             <p className="mt-1 font-mono text-sm">
               {Object.entries(cfg.stats || {}).map(([k, v]) => `${k} ${v}`).join(" · ")}
@@ -169,7 +181,7 @@ export default function BuildDetailPage({ params }) {
         <aside className="card lg:sticky lg:top-24">
           <h2 className="label">Status Terhitung</h2>
           <div className="mt-3"><BuildStats data={cfg} /></div>
-          <div className="mt-4 flex items-center gap-2 border-t border-[#e0dbce] pt-4">
+          <div className="mt-4 flex items-center gap-2 border-t border-[#e6e4dc] pt-4">
             <LikeButton key={`${build.like_count}-${build.liked_by_me}`} postId={build.id}
               endpoint={`/api/builds/${build.id}/like`} initialCount={build.like_count || 0} initialLiked={build.liked_by_me} />
             <span className="text-sm text-zinc-500">{comments.length} komentar</span>

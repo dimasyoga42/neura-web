@@ -4,6 +4,10 @@ import { WEAPONS, ARMOR_TYPES, calculate } from "../../lib/statcalc";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import RichTextEditor from "../../components/RichTextEditor";
+import GambarItem from "../../components/GambarItem";
+import IkonToram from "../../components/IkonToram";
+import { IKON_SLOT } from "../../lib/aset-toram";
+import BadgeElemen from "../../components/BadgeElemen";
 
 const MAIN_STATS = ["STR", "INT", "VIT", "AGI", "DEX"];
 const PERSONAL_STATS = ["CRT", "LUK", "MTL", "TEC"];
@@ -17,7 +21,10 @@ const SLOT_DEFS = [
 const REFINE_LABEL = (r) => (r === 0 ? "Tanpa refine" : r <= 9 ? `+${r}` : `+${"ABCDEFGHIJKL"[r - 10] || r} (${r})`);
 const fmt = (v, dec = 0) => Number(v || 0).toLocaleString("id-ID", { maximumFractionDigits: dec, minimumFractionDigits: dec });
 
-const emptySlot = () => ({ name: "", effects: "", refine: 0, crystaName: "", crystaEffects: "" });
+// itemId/crystaId = id Coryn Club item terpilih (untuk gambar item);
+// dikosongkan lagi bila nama diubah manual supaya gambar tidak salah item.
+// Build lama tanpa field ini tetap terbaca (gambar memakai fallback).
+const emptySlot = () => ({ name: "", effects: "", refine: 0, itemId: "", itemCategory: "", crystaName: "", crystaEffects: "", crystaId: "", crystaCategory: "" });
 const DEFAULT = {
   level: 290, weaponType: "ths", armorType: "normal", weaponAtk: "", weaponStability: 80,
   stats: { STR: 510, INT: 1, VIT: 1, AGI: 1, DEX: 250, CRT: 0, LUK: 0, MTL: 0, TEC: 0 },
@@ -50,13 +57,16 @@ function Autocomplete({ value, onChange, onPick, placeholder }) {
         onFocus={() => results.length && setOpen(true)}
         onBlur={() => setTimeout(() => setOpen(false), 180)} />
       {open && results.length > 0 && (
-        <ul className="absolute inset-x-0 top-full z-20 mt-1 max-h-72 overflow-auto rounded-lg border border-[#d5cfbe] bg-[#fffdf8] shadow-[0_10px_28px_rgba(23,25,28,0.12)]">
+        <ul className="absolute inset-x-0 top-full z-20 mt-1 max-h-72 overflow-auto rounded-lg border border-[#d8d5cb] bg-[#ffffff] shadow-[0_8px_24px_rgba(28,28,26,0.08)]">
           {results.map((it) => (
             <li key={it.id}>
-              <button type="button" className="block w-full px-3 py-2.5 text-left hover:bg-[#f4f1ea]"
+              <button type="button" className="flex w-full items-center gap-3 px-3 py-2.5 text-left hover:bg-[#f7f6f2]"
                 onMouseDown={(e) => { e.preventDefault(); onPick(it); setOpen(false); }}>
-                <span className="block text-sm font-medium leading-snug">{it.ItemName}</span>
-                <span className="mt-0.5 block truncate text-xs text-zinc-500">{it.Category} · {String(it.Effects || "").split("\n")[0]}</span>
+                <GambarItem item={it} ukuran={36} />
+                <span className="min-w-0">
+                  <span className="block text-sm font-medium leading-snug">{it.ItemName}</span>
+                  <span className="mt-0.5 block truncate text-xs text-zinc-500">{it.Category} · {String(it.Effects || "").split("\n")[0]}</span>
+                </span>
               </button>
             </li>
           ))}
@@ -75,11 +85,14 @@ function Field({ label, children }) {
   );
 }
 
-function StatRow({ label, value, note }) {
+function StatRow({ label, value, note, ikon = null }) {
   return (
-    <div className="flex items-baseline justify-between gap-3 border-b border-[#e0dbce] py-2 last:border-0">
-      <dt className="text-sm text-zinc-600">{label}{note && <span className="block text-xs text-zinc-400">{note}</span>}</dt>
-      <dd className="shrink-0 font-mono text-sm font-semibold text-[#161a20]">{value}</dd>
+    <div className="flex items-baseline justify-between gap-3 border-b border-[#e6e4dc] py-2 last:border-0">
+      <dt className="text-sm text-zinc-600">
+        <span className="inline-flex items-center gap-1.5">{ikon}{label}</span>
+        {note && <span className="block text-xs text-zinc-400">{note}</span>}
+      </dt>
+      <dd className="shrink-0 font-mono text-sm font-semibold text-[#1c1c1a]">{value}</dd>
     </div>
   );
 }
@@ -205,7 +218,11 @@ export default function KalkulatorPage() {
             return (
               <section key={kind} className="card space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="label">{label}</h2>
+                  <h2 className="label inline-flex items-center gap-2">
+                    <IkonToram peta={IKON_SLOT} kunci={kind} ukuran={20} />
+                    {label}
+                    {s.itemId ? <GambarItem id={s.itemId} nama={s.name} kategori={s.itemCategory} ukuran={28} /> : null}
+                  </h2>
                   <label className="flex items-center gap-2 text-sm text-zinc-600">
                     Refine
                     <select className="input !min-h-9 w-auto py-1" value={s.refine} onChange={(e) => setSlot(kind, { refine: Number(e.target.value) })}>
@@ -214,15 +231,15 @@ export default function KalkulatorPage() {
                   </label>
                 </div>
                 <Autocomplete value={s.name} placeholder={`${hint}…`}
-                  onChange={(v) => setSlot(kind, { name: v })}
-                  onPick={(it) => setSlot(kind, { name: it.ItemName, effects: it.Effects || "" })} />
+                  onChange={(v) => setSlot(kind, { name: v, itemId: "", itemCategory: "" })}
+                  onPick={(it) => setSlot(kind, { name: it.ItemName, effects: it.Effects || "", itemId: it.id ?? "", itemCategory: it.Category || "" })} />
                 <textarea className="input font-mono !text-[13px] leading-relaxed" rows={3}
                   placeholder={"Efek item, satu stat per baris. Contoh:\nATK % +10\nCritical Rate +20"}
                   value={s.effects} onChange={(e) => setSlot(kind, { effects: e.target.value })} />
-                <div className="grid gap-3 border-t border-[#e0dbce] pt-3 lg:grid-cols-2">
+                <div className="grid gap-3 border-t border-[#e6e4dc] pt-3 lg:grid-cols-2">
                   <Autocomplete value={s.crystaName} placeholder="Crysta di slot ini…"
-                    onChange={(v) => setSlot(kind, { crystaName: v })}
-                    onPick={(it) => setSlot(kind, { crystaName: it.ItemName, crystaEffects: it.Effects || "" })} />
+                    onChange={(v) => setSlot(kind, { crystaName: v, crystaId: "", crystaCategory: "" })}
+                    onPick={(it) => setSlot(kind, { crystaName: it.ItemName, crystaEffects: it.Effects || "", crystaId: it.id ?? "", crystaCategory: it.Category || "" })} />
                   <textarea className="input font-mono !text-[13px] leading-relaxed" rows={2}
                     placeholder="Efek crysta, satu stat per baris"
                     value={s.crystaEffects} onChange={(e) => setSlot(kind, { crystaEffects: e.target.value })} />
@@ -271,7 +288,7 @@ export default function KalkulatorPage() {
           <h2 className="label">Status Karakter</h2>
           <div className="mt-3 grid grid-cols-2 gap-3">
             {[["ATK", fmt(r.atk)], ["MATK", fmt(r.matk)], ["MaxHP", fmt(r.maxHp)], ["MaxMP", fmt(r.maxMp)]].map(([k, v]) => (
-              <div key={k} className="rounded-lg border border-[#e0dbce] bg-[#f4f1ea] px-3 py-2.5">
+              <div key={k} className="rounded-lg border border-[#e6e4dc] bg-[#f7f6f2] px-3 py-2.5">
                 <p className="label">{k}</p>
                 <p className="mt-0.5 font-serif text-xl font-semibold">{v}</p>
               </div>
@@ -308,10 +325,10 @@ export default function KalkulatorPage() {
               <StatRow label="Barrier Fisik / Magic / Fractional" value={`${fmt(r.physBarrier)} / ${fmt(r.magBarrier)} / ${fmt(r.fracBarrier)}%`} />
             ) : null}
             {dteEntries.map(([el, v]) => (
-              <StatRow key={el} label={`Damage to ${el[0].toUpperCase() + el.slice(1)}`} value={`+${fmt(v)}%`} />
+              <StatRow key={el} ikon={<BadgeElemen elemen={el} />} label="Damage to" value={`+${fmt(v)}%`} />
             ))}
             {elemResEntries.map(([el, v]) => (
-              <StatRow key={el} label={`${el[0].toUpperCase() + el.slice(1)} Resistance`} value={`${fmt(v)}%`} />
+              <StatRow key={el} ikon={<BadgeElemen elemen={el} />} label="Resistance" value={`${fmt(v)}%`} />
             ))}
           </dl>
           <p className="mt-3 text-xs leading-relaxed text-zinc-500">

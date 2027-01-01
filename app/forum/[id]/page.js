@@ -48,19 +48,19 @@ export default function ForumTopicPage({ params }) {
   if (data.error && !data.topic)
     return (
       <div className="space-y-4">
-        <div className="card border-[#33506e]/40 text-sm text-zinc-700">{data.error}</div>
-        <Link href="/forum" className="text-sm text-[#33506e] underline">Kembali ke forum</Link>
+        <div className="card border-[#44443f]/40 text-sm text-zinc-700">{data.error}</div>
+        <Link href="/forum" className="text-sm text-[#44443f] underline">Kembali ke forum</Link>
       </div>
     );
 
   const { topic, replies } = data;
   return (
     <div className="mx-auto max-w-3xl space-y-5">
-      <Link href="/forum" className="text-sm text-[#33506e] underline">← Semua topik</Link>
+      <Link href="/forum" className="text-sm text-[#44443f] underline">← Semua topik</Link>
       <article className="card">
         <p className="label">Topik Forum</p>
         <h1 className="page-title mt-1">{topic.title}</h1>
-        <div className="mt-4 flex items-center gap-3 border-b border-[#e0dbce] pb-4">
+        <div className="mt-4 flex items-center gap-3 border-b border-[#e6e4dc] pb-4">
           <Avatar name={topic.author_name} src={topic.author_avatar} size={44} />
           <div className="min-w-0 flex-1">
             <p className="truncate font-medium">{topic.author_name}</p>

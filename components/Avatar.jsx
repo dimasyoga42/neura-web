@@ -15,7 +15,7 @@ export default function Avatar({ name = "", src = "", size = 36, className = "" 
         src={src}
         alt={name ? `Foto profil ${name}` : "Foto profil"}
         style={style}
-        className={`shrink-0 rounded-full border border-[#e0dbce] bg-[#f4f1ea] object-cover ${className}`}
+        className={`shrink-0 rounded-full border border-[#e6e4dc] bg-[#f7f6f2] object-cover ${className}`}
         loading="lazy"
         referrerPolicy="no-referrer"
       />
@@ -25,7 +25,7 @@ export default function Avatar({ name = "", src = "", size = 36, className = "" 
     <span
       aria-hidden="true"
       style={style}
-      className={`inline-flex shrink-0 items-center justify-center rounded-full border border-[#33506e]/30 bg-[#33506e]/10 font-mono font-semibold text-[#33506e] ${size >= 64 ? "text-xl" : "text-xs"} ${className}`}
+      className={`inline-flex shrink-0 items-center justify-center rounded-full border border-[#44443f]/30 bg-[#44443f]/10 font-mono font-semibold text-[#44443f] ${size >= 64 ? "text-xl" : "text-xs"} ${className}`}
     >
       {initials}
     </span>

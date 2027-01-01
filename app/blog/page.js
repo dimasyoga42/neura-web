@@ -56,7 +56,7 @@ export default function BlogPage() {
         )}
       </div>
 
-      {data?.error && <div className="card border-[#33506e]/40 text-sm text-zinc-700">{data.error}</div>}
+      {data?.error && <div className="card border-[#44443f]/40 text-sm text-zinc-700">{data.error}</div>}
 
       {showForm && session && (
         <form onSubmit={submit} className="card space-y-3">
@@ -72,7 +72,7 @@ export default function BlogPage() {
               <input type="file" accept="image/*" className="hidden" onChange={pickCover} />
             </label>
           </div>
-          {form.cover_url && <img src={form.cover_url} alt="Pratinjau sampul" className="max-h-56 w-full rounded-lg border border-[#e0dbce] object-cover" />}
+          {form.cover_url && <img src={form.cover_url} alt="Pratinjau sampul" className="max-h-56 w-full rounded-lg border border-[#e6e4dc] object-cover" />}
           <RichTextEditor height={320} required ariaLabel="Isi artikel"
             placeholder="Isi artikel…"
             value={form.body} onChange={(body) => setForm((f) => ({ ...f, body }))} />
@@ -89,11 +89,11 @@ export default function BlogPage() {
             <article key={p.id} className="card overflow-hidden p-0">
               {p.cover_url && (
                 <Link href={`/blog/${p.id}`}>
-                  <img src={p.cover_url} alt="" className="aspect-[16/9] w-full border-b border-[#e0dbce] object-cover" loading="lazy" referrerPolicy="no-referrer" />
+                  <img src={p.cover_url} alt="" className="aspect-[16/9] w-full border-b border-[#e6e4dc] object-cover" loading="lazy" referrerPolicy="no-referrer" />
                 </Link>
               )}
               <div className="space-y-3 p-4 sm:p-5">
-                <Link href={`/blog/${p.id}`} className="block font-serif text-xl font-semibold leading-snug hover:text-[#33506e]">
+                <Link href={`/blog/${p.id}`} className="block font-serif text-xl font-semibold leading-snug hover:text-[#44443f]">
                   {p.title}
                 </Link>
                 <p className="line-clamp-3 text-sm text-zinc-600">{excerpt(p.body, 220)}</p>
@@ -104,7 +104,7 @@ export default function BlogPage() {
                     <p className="text-xs text-zinc-500">{formatTanggal(p.created_at)}</p>
                   </div>
                 </div>
-                <div className="flex items-center gap-2 border-t border-[#e0dbce] pt-3">
+                <div className="flex items-center gap-2 border-t border-[#e6e4dc] pt-3">
                   <LikeButton postId={p.id} initialCount={p.like_count || 0} initialLiked={p.liked_by_me} />
                   <Link href={`/blog/${p.id}#komentar`} className="btn-ghost min-h-10 px-3">
                     Komentar {p.comment_count || 0}

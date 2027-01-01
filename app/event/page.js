@@ -14,12 +14,12 @@ function EmbedCard({ label, msg }) {
       <p className="badge">{label} • {date}</p>
       {embeds.map((e, i) => (
         <div key={i} className="mt-3">
-          {e.title && <h3 className="font-serif text-base font-semibold text-[#161a20]"><MarkdownInline text={cleanText(e.title)} /></h3>}
+          {e.title && <h3 className="font-serif text-base font-semibold text-[#1c1c1a]"><MarkdownInline text={cleanText(e.title)} /></h3>}
           {e.description && <Markdown className="mt-2" text={cleanText(e.description).slice(0, 1500)} />}
-          {e.image?.url && <img src={e.image.url} alt={e.title || "event"} className="mt-4 aspect-video max-h-80 w-full rounded-lg border border-[#e0dbce] bg-[#f4f1ea] object-cover" loading="lazy" />}
+          {e.image?.url && <img src={e.image.url} alt={e.title || "event"} className="mt-4 aspect-video max-h-80 w-full rounded-lg border border-[#e6e4dc] bg-[#f7f6f2] object-cover" loading="lazy" />}
         </div>
       ))}
-      {msg.content && <Markdown className="mt-3 border-t border-[#e0dbce] pt-3" text={cleanText(msg.content)} />}
+      {msg.content && <Markdown className="mt-3 border-t border-[#e6e4dc] pt-3" text={cleanText(msg.content)} />}
     </div>
   );
 }
@@ -41,9 +41,9 @@ export default async function EventPage({ searchParams }) {
       {custom.length > 0 && (
         <section className="grid items-start gap-4 lg:grid-cols-2">
           {custom.map((ev) => (
-            <div key={ev.id} className="card border-[#33506e]/40">
+            <div key={ev.id} className="card border-[#44443f]/40">
               <p className="badge">Event tambahan {ev.date ? `• ${ev.date}` : ""}</p>
-              <h3 className="mt-2 font-serif text-base font-semibold text-[#161a20]"><MarkdownInline text={ev.name} /></h3>
+              <h3 className="mt-2 font-serif text-base font-semibold text-[#1c1c1a]"><MarkdownInline text={ev.name} /></h3>
               <Markdown className="mt-2" text={ev.description} />
             </div>
           ))}

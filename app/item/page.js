@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import GambarItem from "../../components/GambarItem";
 
 export default function ItemPage() {
   const [q, setQ] = useState(""); const [category, setCategory] = useState("");
@@ -55,29 +56,34 @@ export default function ItemPage() {
 
         <section className="min-w-0 space-y-4">
           <p className="text-sm text-zinc-500">{loading ? "Memuat…" : `${data?.total?.toLocaleString("id-ID")} item ditemukan • sumber: ${data?.source}`}</p>
-          <div className="overflow-hidden rounded-lg border border-[#e0dbce] bg-[#fffdf8]">
-            <div className="hidden grid-cols-[1fr_auto] gap-4 border-b border-[#e0dbce] bg-[#f4f1ea] px-4 py-2.5 sm:grid">
+          <div className="overflow-hidden rounded-lg border border-[#e6e4dc] bg-[#ffffff]">
+            <div className="hidden grid-cols-[1fr_auto] gap-4 border-b border-[#e6e4dc] bg-[#f7f6f2] px-4 py-2.5 sm:grid">
               <span className="label">Item / Efek</span>
               <span className="label text-right">{stat || "Detail"}</span>
             </div>
-            <div className="divide-y divide-[#e0dbce]">
+            <div className="divide-y divide-[#e6e4dc]">
               {(data?.items || []).map((it) => (
-                <article key={it.id} className="cursor-pointer px-4 py-3.5 hover:bg-[#f4f1ea]/70" onClick={() => setOpen(open === it.id ? null : it.id)}>
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <h3 className="font-medium leading-snug">{it.ItemName}</h3>
-                      <p className="mt-0.5 text-sm text-zinc-500">{it.Category} • Jual {Number(it.SellPrice || 0).toLocaleString("id-ID")} spina</p>
+                <article key={it.id} className="cursor-pointer px-4 py-3.5 hover:bg-[#f7f6f2]/70" onClick={() => setOpen(open === it.id ? null : it.id)}>
+                  <div className="flex items-start gap-3.5">
+                    <GambarItem item={it} ukuran={open === it.id ? 72 : 52} />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <h3 className="font-medium leading-snug">{it.ItemName}</h3>
+                          <p className="mt-0.5 text-sm text-zinc-500">{it.Category} • Jual {Number(it.SellPrice || 0).toLocaleString("id-ID")} <img src="/icons/kategori/spina.png" alt="spina" width={14} height={14} loading="lazy" className="inline-block align-[-2px]" /></p>
+                        </div>
+                        {it._stat != null && <span className="badge shrink-0">{stat} +{it._stat}</span>}
+                      </div>
+                      <pre className="mt-2 whitespace-pre-wrap font-sans text-sm leading-relaxed text-zinc-600">{String(it.Effects || "—").split(/[;|]/).join("\n")}</pre>
                     </div>
-                    {it._stat != null && <span className="badge shrink-0">{stat} +{it._stat}</span>}
                   </div>
-                  <pre className="mt-2 whitespace-pre-wrap font-sans text-sm leading-relaxed text-zinc-600">{String(it.Effects || "—").split(/[;|]/).join("\n")}</pre>
                   {open === it.id && (
-                    <div className="mt-3 space-y-1 border-t border-[#e0dbce] pt-3 text-sm leading-relaxed text-zinc-600">
-                      {it.Process && <p><b className="text-[#161a20]">Process:</b> {it.Process}</p>}
-                      {it.Duration && <p><b className="text-[#161a20]">Durasi:</b> {it.Duration}</p>}
-                      {it.ObtainedFrom && <p><b className="text-[#161a20]">Diperoleh dari:</b><br />{it.ObtainedFrom}</p>}
-                      {it.RecipeMaterials && <p><b className="text-[#161a20]">Bahan resep:</b><br />{it.RecipeMaterials}</p>}
-                      {it.Link && <a className="font-medium text-[#33506e] underline underline-offset-4" href={it.Link} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>Lihat di Coryn Club</a>}
+                    <div className="mt-3 space-y-1 border-t border-[#e6e4dc] pt-3 text-sm leading-relaxed text-zinc-600">
+                      {it.Process && <p><b className="text-[#1c1c1a]">Process:</b> {it.Process}</p>}
+                      {it.Duration && <p><b className="text-[#1c1c1a]">Durasi:</b> {it.Duration}</p>}
+                      {it.ObtainedFrom && <p><b className="text-[#1c1c1a]">Diperoleh dari:</b><br />{it.ObtainedFrom}</p>}
+                      {it.RecipeMaterials && <p><b className="text-[#1c1c1a]">Bahan resep:</b><br />{it.RecipeMaterials}</p>}
+                      {it.Link && <a className="font-medium text-[#44443f] underline underline-offset-4" href={it.Link} target="_blank" rel="noreferrer" onClick={(e) => e.stopPropagation()}>Lihat di Coryn Club</a>}
                     </div>
                   )}
                 </article>
