@@ -9,6 +9,7 @@ export const dynamic = "force-dynamic";
 const features = [
   { href: "/item", title: "Pencarian Item", desc: "Cari berdasarkan nama, kategori, atau filter stat seperti Critical Rate dan ATK %." },
   { href: "/boss", title: "Database Boss", desc: "Boss dari tabel bosdef Supabase: tipe, elemen, spawn, dan stat lengkap." },
+  { href: "/skill", title: "Database Skill", desc: "503 skill dari 36 skill tree: icon, tier, MP cost, elemen, dan deskripsi tiap skill." },
   { href: "/ava", title: "Ava & Coba Pakaian", desc: "Galeri avatar Toram plus pratinjau 3D procedural: pilih avatar, pakaian, dan additional." },
   { href: "/event", title: "Event Toram", desc: "13 event dari channel Discord, embed terbaru dan terlama." },
   { href: "/dye", title: "Dye Bulan Ini", desc: "Warna dye senjata per boss bulan berjalan, lengkap dengan swatch warnanya." },

@@ -6,7 +6,7 @@ import Avatar from "./Avatar";
 import IkonToram from "./IkonToram";
 import { IKON_NAVIGASI } from "../lib/aset-toram";
 
-const links = [["/", "Beranda"], ["/item", "Item"], ["/boss", "Boss"], ["/ava", "Ava"], ["/event", "Event"], ["/dye", "Dye"], ["/kalkulator", "Kalkulator"], ["/build", "Build"], ["/forum", "Forum"], ["/blog", "Blog"], ["/chat", "Chat"]];
+const links = [["/", "Beranda"], ["/item", "Item"], ["/boss", "Boss"], ["/skill", "Skill"], ["/ava", "Ava"], ["/event", "Event"], ["/dye", "Dye"], ["/kalkulator", "Kalkulator"], ["/build", "Build"], ["/forum", "Forum"], ["/blog", "Blog"], ["/chat", "Chat"]];
 
 // Navigasi minimalis terang: wordmark serif, tautan teks polos,
 // penanda aktif berupa garis bawah kuningan. Menu yang butuh login

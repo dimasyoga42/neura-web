@@ -19,7 +19,9 @@ const ENDPOINTS = [
   ["GET /api/public/v1/blog/{id}", "Detail artikel blog terbit."],
   ["GET /api/public/v1/builds", "Build publik komunitas. Parameter: page, limit."],
   ["GET /api/public/v1/builds/{id}", "Detail build publik (konfigurasi equipment/stat/crysta)."],
-  ["GET /api/public/v1/skills", "Daftar 26 skill tree Toram + URL icon (Raffy Club)."],
+  ["GET /api/public/v1/skills", "Daftar 36 skill tree Toram + URL icon dan jumlah skill per tree (snapshot Raffy Club)."],
+  ["GET /api/public/v1/skills/{tree}", "Daftar skill satu tree (mis. blade, dual-sword). Parameter: page, limit. Tiap skill membawa icon sprite sheet (sheet_url absolut + koordinat x/y sel 40×40), tier, MP cost, tipe, elemen, dan deskripsi."],
+  ["GET /api/public/v1/skills/search", "Pencarian skill lintas tree berdasarkan nama/alias/nama tree. Parameter: q (wajib), page, limit."],
   ["GET /api/public/v1/music/search", "Pencarian lagu untuk .play: metadata saja (judul, durasi, thumbnail, tautan). Parameter: q, limit (maks 10). Batas 10 permintaan/menit/IP."],
   ["GET /api/public/v1/music/metadata", "Metadata video YouTube. Parameter: video_id atau url."],
 ];
@@ -46,6 +48,37 @@ const CONTOH_DAFTAR = `GET /api/public/v1/items?category=Katana&limit=2
   "data": [ { "id": …, "name": "…", "category": "Katana", … } ],
   "meta": { "page": 1, "limit": 2, "total": 293, "total_pages": 147, "source": "supabase" }
 }`;
+
+// Contoh nyata dari snapshot skill (Rampage, tree Blade), dipersingkat.
+const CONTOH_SKILL = `GET /api/public/v1/skills/search?q=rampage
+
+{
+  "data": [
+    {
+      "id": "skill:blade:rampage",
+      "name": "Rampage",
+      "tree": "blade",
+      "tree_name": "Blade",
+      "tier": 3,
+      "group": "weapon",
+      "icon": {
+        "sheet_url": "https://neura-web-sigma.vercel.app/icons/skill/sheet-1.webp",
+        "x": 0, "y": 40, "size": 40,
+        "sheet_width": 320, "sheet_height": 120
+      },
+      "description": "Furiously and consecutively attack a target. …",
+      "activation_type": "Active",
+      "damage_type": "Physical",
+      "mp_cost": 500,
+      "element": "Neutral",
+      "source_url": "https://coryn.club/skill.php?tree=Blade"
+    }
+  ],
+  "meta": { "page": 1, "limit": 24, "total": 1, "total_pages": 1, "q": "rampage", "source": "Raffy Club" }
+}
+
+Icon ditampilkan sebagai sprite: elemen 40×40 px dengan
+background-image: url(sheet_url) dan background-position: -x px -y px.`;
 
 export default function PengembangPage() {
   return (
@@ -94,6 +127,7 @@ export default function PengembangPage() {
         <h2 className="font-serif text-2xl font-semibold tracking-tight">Contoh respons</h2>
         <pre className="overflow-x-auto rounded-lg border border-[#e6e4dc] bg-[#f7f6f2] p-4 font-mono text-[13px] leading-relaxed">{CONTOH}</pre>
         <pre className="overflow-x-auto rounded-lg border border-[#e6e4dc] bg-[#f7f6f2] p-4 font-mono text-[13px] leading-relaxed">{CONTOH_DAFTAR}</pre>
+        <pre className="overflow-x-auto rounded-lg border border-[#e6e4dc] bg-[#f7f6f2] p-4 font-mono text-[13px] leading-relaxed">{CONTOH_SKILL}</pre>
       </section>
 
       <section className="space-y-3 border-t border-[#e6e4dc] pt-6 text-sm leading-relaxed text-zinc-600">
