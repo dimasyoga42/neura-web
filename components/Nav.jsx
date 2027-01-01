@@ -2,8 +2,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
+import Avatar from "./Avatar";
 
-const links = [["/", "Beranda"], ["/item", "Item"], ["/boss", "Boss"], ["/event", "Event"], ["/dye", "Dye"], ["/kalkulator", "Kalkulator"]];
+const links = [["/", "Beranda"], ["/item", "Item"], ["/boss", "Boss"], ["/event", "Event"], ["/dye", "Dye"], ["/kalkulator", "Kalkulator"], ["/build", "Build"], ["/forum", "Forum"], ["/blog", "Blog"]];
 export default function Nav() {
   const { data: session } = useSession();
   const pathname = usePathname();
@@ -27,10 +28,14 @@ export default function Nav() {
         </nav>
         <div className="order-2 ml-auto flex items-center gap-2 text-sm lg:order-3">
           {session ? (<>
-            <Link href="/admin" className="btn min-h-10 px-3.5">Admin</Link>
-            <button onClick={() => signOut()} className="btn-ghost min-h-10 max-w-40 px-3.5"><span className="truncate">Keluar ({session.user?.name})</span></button>
+            {session.user?.role === "admin" && <Link href="/admin" className="btn min-h-10 px-3.5">Admin</Link>}
+            <Link href="/profil" title="Profil saya" className="btn-ghost min-h-10 max-w-44 gap-2 px-2.5">
+              <Avatar name={session.user?.name} src={session.user?.image} size={28} />
+              <span className="truncate">{session.user?.name}</span>
+            </Link>
+            <button onClick={() => signOut()} className="btn-ghost min-h-10 px-3.5">Keluar</button>
           </>) : (
-            <Link href="/login" className="btn-ghost min-h-10 px-3.5">Login Admin</Link>
+            <Link href="/login" className="btn-ghost min-h-10 px-3.5">Login</Link>
           )}
         </div>
       </div>

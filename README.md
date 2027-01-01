@@ -19,6 +19,16 @@ Dibangun dengan **Next.js (App Router) + Tailwind CSS + NextAuth + Supabase**.
 - **Login/Register** (`/login`, `/register`) — NextAuth. User tersimpan di tabel
   `web_users` Supabase (password bcrypt). **User pertama yang register otomatis admin.**
   Fallback: admin dari env `ADMIN_USERNAME`/`ADMIN_PASSWORD`, dan GitHub OAuth opsional.
+- **Build** (`/build`) — simpan konfigurasi Kalkulator Stat sebagai build bernama
+  (equipment + senjata + stat + crysta), link publik bisa dibagikan/salin,
+  bisa di-like dan dikomentari, dibuka lagi di kalkulator.
+- **Forum** (`/forum`) — topik + balasan Markdown; tamu hanya membaca, user login
+  bisa membuat topik/membalas, admin (atau penulis) bisa menghapus.
+- **Blog** (`/blog`) — artikel Markdown + sampul opsional untuk user login, bisa
+  di-like (toggle, unik per user) dan dikomentari; edit/hapus milik sendiri,
+  admin bisa menghapus.
+- **Profil** (`/profil`) — ganti nama + foto profil (unggah gambar terkompresi
+  atau URL); avatar tampil di nav, forum, dan blog, fallback inisial nama.
 - **Admin** (`/admin`, khusus role admin) — tambah/edit/hapus item, boss, event custom,
   dye custom. Item/boss menulis ke Supabase bila service key terisi, selain itu ke
   `data/overrides.json` lokal.
@@ -46,7 +56,10 @@ Pilih salah satu (atau keduanya):
 ### Supabase
 
 1. Dashboard Supabase project **toramrestapi** → SQL Editor → jalankan isi
-   [`supabase/schema.sql`](supabase/schema.sql) (membuat tabel `web_users`).
+   [`supabase/schema.sql`](supabase/schema.sql) (membuat tabel `web_users`), lalu
+   [`supabase/forum.sql`](supabase/forum.sql) (kolom `avatar_url`, tabel
+   `forum_topics`, `forum_replies`, `blog_posts`, `blog_likes`, `blog_comments`,
+   `web_builds`, `build_likes`, `build_comments`).
 2. Project Settings → API: salin **Project URL**, **anon key**, **service role key**
    ke env di bawah. Service role key rahasia, hanya dipakai server.
 
@@ -55,18 +68,6 @@ Pilih salah satu (atau keduanya):
 Repo ini siap deploy: import repo GitHub `dimasyoga42/neura-web` di
 [vercel.com/new](https://vercel.com/new) (framework terdeteksi Next.js otomatis),
 lalu isi **Environment Variables** berikut sebelum/sesudah deploy pertama:
-
-| Env | Wajib | Keterangan |
-| --- | --- | --- |
-| `NEXTAUTH_SECRET` | ✅ | Secret acak, mis. hasil `openssl rand -base64 32` |
-| `NEXTAUTH_URL` | ✅ | URL produksi, mis. `https://neura.vercel.app` |
-| `ADMIN_USERNAME` | opsional | Username admin fallback env |
-| `ADMIN_PASSWORD` | opsional | Password admin fallback env |
-| `NEXT_PUBLIC_SUPABASE_URL` | ✅ untuk data Supabase | `https://dpzomyklvfwauezwmdja.supabase.co` |
-| `SUPABASE_ANON_KEY` | ✅ untuk baca | Anon/public key project toramrestapi |
-| `SUPABASE_SERVICE_ROLE_KEY` | ✅ untuk admin/register | Service role key (rahasia) |
-| `GITHUB_ID` / `GITHUB_SECRET` | opsional | GitHub OAuth; callback `https://<domain>/api/auth/callback/github` |
-| `ADMIN_GITHUB_USERS` | opsional | Username GitHub yang boleh masuk, pisah koma |
 
 Catatan: data custom event/dye dan override lokal tersimpan di file
 `data/overrides.json`; filesystem Vercel bersifat read-only/ephemeral, jadi di

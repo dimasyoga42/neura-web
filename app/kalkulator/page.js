@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { WEAPONS, ARMOR_TYPES, calculate } from "../../lib/statcalc";
+import Link from "next/link";
+import { useSession } from "next-auth/react";
 
 const MAIN_STATS = ["STR", "INT", "VIT", "AGI", "DEX"];
 const PERSONAL_STATS = ["CRT", "LUK", "MTL", "TEC"];
@@ -82,10 +84,35 @@ function StatRow({ label, value, note }) {
 }
 
 export default function KalkulatorPage() {
+  const { data: session, status } = useSession();
   const [form, setForm] = useState(DEFAULT);
   const [loaded, setLoaded] = useState(false);
+  const [buildForm, setBuildForm] = useState({ name: "", description: "" });
+  const [buildMsg, setBuildMsg] = useState("");
+  const [savingBuild, setSavingBuild] = useState(false);
+
+  async function saveBuild(e) {
+    e.preventDefault();
+    setSavingBuild(true); setBuildMsg("");
+    const r = await fetch("/api/builds", {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ name: buildForm.name, description: buildForm.description, data: form }),
+    });
+    const d = await r.json().catch(() => ({}));
+    setSavingBuild(false);
+    if (r.ok && d.id) location.href = `/build/${d.id}`;
+    else setBuildMsg(d.error || "Gagal menyimpan build.");
+  }
 
   useEffect(() => {
+    const buildId = new URLSearchParams(location.search).get("build");
+    if (buildId) {
+      fetch(`/api/builds/${buildId}`).then((r) => r.json()).then((d) => {
+        if (d.build?.data) setForm({ ...DEFAULT, ...d.build.data });
+        setLoaded(true);
+      }).catch(() => setLoaded(true));
+      return;
+    }
     try {
       const saved = localStorage.getItem("neura-kalkulator");
       if (saved) setForm({ ...DEFAULT, ...JSON.parse(saved) });
@@ -209,6 +236,32 @@ export default function KalkulatorPage() {
               placeholder={"Satu stat per baris. Contoh:\nCritical Rate +25\nShort Range Damage % +10"}
               value={form.custom} onChange={(e) => set({ custom: e.target.value })} />
             <button type="button" className="btn-ghost" onClick={() => setForm(DEFAULT)}>Reset ke contoh</button>
+          </section>
+
+          <section className="card space-y-3">
+            <h2 className="label">Simpan sebagai Build</h2>
+            {status === "authenticated" ? (
+              <form onSubmit={saveBuild} className="space-y-3">
+                <input className="input" placeholder="Nama build, mis. THS DPS Level 290" maxLength={120}
+                  value={buildForm.name} onChange={(e) => setBuildForm({ ...buildForm, name: e.target.value })} required />
+                <textarea className="input min-h-24" placeholder="Deskripsi build (opsional, Markdown): cara main, combo, catatan equipment…"
+                  value={buildForm.description} onChange={(e) => setBuildForm({ ...buildForm, description: e.target.value })} />
+                {buildMsg && <p className="text-sm text-red-700">{buildMsg}</p>}
+                <div className="flex flex-wrap gap-2">
+                  <button className="btn" disabled={savingBuild}>{savingBuild ? "Menyimpan…" : "Simpan & Bagikan Build"}</button>
+                  <Link href="/build" className="btn-ghost">Lihat Build Komunitas</Link>
+                </div>
+                <p className="text-xs text-zinc-500">Build tersimpan publik dengan link yang bisa dibagikan, di-like, dan dikomentari.</p>
+              </form>
+            ) : (
+              <div className="flex flex-wrap items-center justify-between gap-3 text-sm text-zinc-700">
+                <span>Login untuk menyimpan konfigurasi ini sebagai build bernama yang bisa dibagikan.</span>
+                <span className="flex gap-2">
+                  <Link href="/build" className="btn-ghost">Build Komunitas</Link>
+                  <Link href="/login" className="btn">Login</Link>
+                </span>
+              </div>
+            )}
           </section>
         </div>
 
